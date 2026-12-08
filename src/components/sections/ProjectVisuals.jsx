@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 // Visual 1: AI Evaluation System - OCR & AI Grading Sheet
 export const AiEvaluationVisual = () => (
@@ -217,55 +217,126 @@ export const FactForgeVisual = () => (
   </div>
 );
 
+const XURVA_SCREENS = [
+  {
+    id: 'storefront',
+    label: 'Storefront',
+    src: '/xurva-storefront.jpg',
+    caption: 'Editorial Hero & Brand Landing Page',
+  },
+  {
+    id: 'catalog',
+    label: 'Catalog',
+    src: '/xurva-catalog.jpg',
+    caption: 'Multi-Category Search & Product Grid',
+  },
+  {
+    id: 'product',
+    label: 'Product',
+    src: '/xurva-product.jpg',
+    caption: 'Variant Selection, Ratings & Cart Controls',
+  },
+  {
+    id: 'checkout',
+    label: 'Checkout',
+    src: '/xurva-checkout.png',
+    caption: 'Stripe Payment Gateway & Order Summary',
+  },
+];
+
 // Visual 4: Full-Stack E-Commerce Platform (XURVA)
-export const EcommerceVisual = () => (
-  <div className="w-full h-full min-h-[280px] bg-gradient-to-br from-[#1a1415] to-[#111111] p-6 flex flex-col justify-between text-off-white relative overflow-hidden select-none border border-rose-900/30 rounded-sm">
-    <div className="absolute inset-0 bg-[radial-gradient(#7A1F2B_1px,transparent_1px)] [background-size:20px_20px] opacity-20" />
+export const EcommerceVisual = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const current = XURVA_SCREENS[activeIndex];
 
-    <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-3">
-      <div className="flex items-center gap-2">
-        <span className="w-2 h-2 rounded-full bg-emerald-400" />
-        <span className="text-[10px] uppercase font-mono tracking-widest text-white/70">Storefront & Checkout API</span>
+  const prev = () => setActiveIndex((i) => (i - 1 + XURVA_SCREENS.length) % XURVA_SCREENS.length);
+  const next = () => setActiveIndex((i) => (i + 1) % XURVA_SCREENS.length);
+
+  return (
+    <div className="w-full h-full min-h-[280px] bg-gradient-to-br from-[#1a1415] to-[#111111] p-4 md:p-5 flex flex-col justify-between text-off-white relative overflow-hidden select-none border border-rose-900/30 rounded-sm">
+      <div className="absolute inset-0 bg-[radial-gradient(#7A1F2B_1px,transparent_1px)] [background-size:20px_20px] opacity-20" />
+
+      {/* Top Bar (left padded to avoid colliding with Fig. badge) */}
+      <div className="relative z-10 flex items-center justify-end gap-2 border-b border-white/10 pb-2.5 pl-16">
+        <span className="text-[10px] font-mono uppercase tracking-wider text-white/60 hidden sm:inline">
+          XURVA UI · {activeIndex + 1}/{XURVA_SCREENS.length}
+        </span>
+        <span className="text-[10px] font-mono bg-[#7A1F2B] text-white px-2 py-0.5 rounded border border-[#c75d69]/40">
+          🏆 2nd Runner-Up Linpack
+        </span>
       </div>
-      <span className="text-[10px] font-mono bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded border border-amber-500/40">
-        🏆 2nd Runner-Up Linpack
-      </span>
-    </div>
 
-    {/* Mock Storefront Interface */}
-    <div className="relative z-10 my-auto py-2">
-      <div className="bg-white/5 border border-white/10 rounded p-3">
-        <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-2.5">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-            <span className="text-xs font-serif font-semibold tracking-wider">XURVA APPAREL</span>
-          </div>
-          <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">
-            Stripe Connected
-          </span>
-        </div>
+      {/* Live Screenshot Viewport */}
+      <div className="relative z-10 my-auto py-2">
+        <div className="relative w-full aspect-[16/9] rounded overflow-hidden border border-white/15 bg-[#f7f5f2] shadow-lg group/frame">
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={current.id}
+              src={current.src}
+              alt={`XURVA — ${current.caption}`}
+              initial={{ opacity: 0.4 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0.4 }}
+              transition={{ duration: 0.25 }}
+              className="w-full h-full object-cover object-top"
+            />
+          </AnimatePresence>
 
-        <div className="grid grid-cols-2 gap-2 text-left">
-          <div className="bg-white/5 p-2 rounded border border-white/5">
-            <div className="text-[9px] font-mono text-white/50 uppercase">Cart Manager</div>
-            <div className="text-xs font-medium text-white mt-0.5">Real-time Sync</div>
-            <div className="text-[10px] text-emerald-300 font-mono mt-1">REST API • 200 OK</div>
-          </div>
-          <div className="bg-white/5 p-2 rounded border border-white/5">
-            <div className="text-[9px] font-mono text-white/50 uppercase">Inventory Guard</div>
-            <div className="text-xs font-medium text-white mt-0.5">Atomic Updates</div>
-            <div className="text-[10px] text-cyan-300 font-mono mt-1">MongoDB Cluster</div>
+          {/* Left/Right Navigation Controls */}
+          <button
+            type="button"
+            onClick={prev}
+            aria-label="Previous screenshot"
+            className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-deep-dark/75 hover:bg-accent text-white text-xs flex items-center justify-center backdrop-blur-sm border border-white/15 transition-colors cursor-pointer"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            onClick={next}
+            aria-label="Next screenshot"
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-deep-dark/75 hover:bg-accent text-white text-xs flex items-center justify-center backdrop-blur-sm border border-white/15 transition-colors cursor-pointer"
+          >
+            ›
+          </button>
+
+          {/* Subtle Bottom Caption */}
+          <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between pointer-events-none">
+            <span className="text-[10px] font-mono bg-deep-dark/80 text-white/90 px-2 py-0.5 rounded backdrop-blur-sm border border-white/10">
+              {current.caption}
+            </span>
           </div>
         </div>
       </div>
-    </div>
 
-    <div className="relative z-10 flex items-center justify-between text-[10px] font-mono text-white/60 pt-3 border-t border-white/10">
-      <span>MERN STACK • STRIPE API</span>
-      <span className="text-rose-300">ADMIN CONTROL PANEL</span>
+      {/* Screen Switcher Tabs */}
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-white/10">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {XURVA_SCREENS.map((screen, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={screen.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded border transition-colors cursor-pointer ${
+                  isActive
+                    ? 'bg-[#7A1F2B] text-white border-[#c75d69]/60 font-semibold'
+                    : 'bg-white/5 text-white/60 border-white/10 hover:text-white hover:border-white/25'
+                }`}
+              >
+                {screen.label}
+              </button>
+            );
+          })}
+        </div>
+        <span className="text-[9px] font-mono uppercase tracking-widest text-white/45 hidden sm:inline">
+          MERN • Stripe
+        </span>
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 // Visual 5: Smart Study Planner
 export const StudyPlannerVisual = () => (
