@@ -68,18 +68,18 @@ export const projects = [
     title: "Full-Stack E-Commerce Platform (XURVA)",
     eyebrow: "FEATURE / FULL STACK DEVELOPMENT",
     subhead: "Production-grade MERN shopping platform built with atomic inventory management, user authentication, and Stripe payments.",
-    byline: "By Anushka | 2nd Runner-Up Linpack Hackathon",
+    byline: "By Anushka | 1st Runner-Up Linpack Hackathon",
     heroImage: "/project-hero-1.png",
     problem: "Modern e-commerce requires handling atomic inventory adjustments, authenticated user profiles, secure transactions, and snappy responsiveness.",
     approach: "Developed a full-stack MERN application integrating RESTful backend APIs, Stripe payment gateway, MongoDB persistence, and an intuitive UI.",
     techStack: "React.js, TypeScript, Node.js, Express.js, MongoDB, Stripe API",
-    outcome: "Awarded 2nd Runner-Up at Linpack Hackathon for robust architecture, secure transactions, and responsive design.",
+    outcome: "Awarded 1st Runner-Up (2nd Prize) at Linpack Hackathon for robust architecture, secure transactions, and responsive design.",
     pullQuote: "\"A complete end-to-end shopping experience handling product discovery, carts, and secure payment processing.\"",
-    achievement: "2nd Runner-Up – Linpack Hackathon",
+    achievement: "1st Runner-Up – Linpack Hackathon",
     features: [
       "Complete end-to-end MERN architecture managing product catalog, inventory state, and orders.",
       "Integrated Stripe Checkout with secure webhook verification and atomic inventory updates.",
-      "Awarded 2nd Runner-Up at the Linpack Intra-Club Hackathon for architecture and responsive UX."
+      "Awarded 1st Runner-Up (2nd Prize) at the Linpack Intra-Club Hackathon for architecture and responsive UX."
     ],
     github: "https://github.com/anushka-j18/XURVA",
     liveLink: "https://v0-e-commerce-website-v0.vercel.app/"

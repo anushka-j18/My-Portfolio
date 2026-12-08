@@ -22,10 +22,10 @@ const achievements = [
   },
   { 
     id: 3,
-    title: '2nd Runner-Up', 
+    title: '1st Runner-Up', 
     category: 'Hackathon', 
     year: '2026',
-    detail: '2nd Runner-Up at Linpack Intra-Club Hackathon. Architected XURVA, a high-performance full-stack MERN e-commerce platform with Stripe.',
+    detail: '1st Runner-Up (2nd Prize) at Linpack Intra-Club Hackathon. Architected XURVA, a high-performance full-stack MERN e-commerce platform with Stripe.',
     date: 'Jan 2026',
     link: '#'
   },

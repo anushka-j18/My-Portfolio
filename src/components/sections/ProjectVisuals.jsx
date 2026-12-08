@@ -262,7 +262,7 @@ export const EcommerceVisual = () => {
           XURVA UI · {activeIndex + 1}/{XURVA_SCREENS.length}
         </span>
         <span className="text-[10px] font-mono bg-[#7A1F2B] text-white px-2 py-0.5 rounded border border-[#c75d69]/40">
-          🏆 2nd Runner-Up Linpack
+          🏆 1st Runner-Up Linpack
         </span>
       </div>
 

@@ -241,7 +241,7 @@ const ExperienceTimeline = () => {
               <li className="flex items-start gap-2.5">
                 <span className="text-accent font-bold text-xs mt-1.5 shrink-0">✦</span>
                 <span>
-                  <strong className="font-semibold text-deep-dark">2nd Runner-Up at Linpack Hackathon:</strong> Developed XURVA, a high-performance full-stack MERN e-commerce architecture with Stripe checkout.
+                  <strong className="font-semibold text-deep-dark">1st Runner-Up (2nd Prize) at Linpack Hackathon:</strong> Developed XURVA, a high-performance full-stack MERN e-commerce architecture with Stripe checkout.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">

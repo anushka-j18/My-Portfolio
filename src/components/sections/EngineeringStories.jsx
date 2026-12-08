@@ -137,14 +137,14 @@ const projects = [
     title: 'XURVA',
     subtitle: 'High-Performance E-Commerce Platform',
     filterCategories: ['Full Stack'],
-    note: '🏆 2nd Runner-Up • Linpack Hackathon',
+    note: '🏆 1st Runner-Up (2nd Prize) • Linpack Hackathon',
     description:
       'Production-grade MERN shopping platform built with atomic inventory management, JWT user authentication, and secure Stripe payment processing.',
     tech: ['React.js', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB', 'Stripe API'],
     highlights: [
       'Complete end-to-end MERN architecture managing product catalog, inventory state, and order lifecycles.',
       'Integrated Stripe Checkout with secure webhook verification and atomic inventory updates.',
-      'Awarded 2nd Runner-Up at the Linpack Intra-Club Hackathon for architecture and responsive UX.'
+      'Awarded 1st Runner-Up (2nd Prize) at the Linpack Intra-Club Hackathon for architecture and responsive UX.'
     ],
     extendedFeatures: [
       'JWT authentication with secure HTTP-only cookies and role-based route guards.',
