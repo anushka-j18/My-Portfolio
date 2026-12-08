@@ -56,12 +56,12 @@ const Contact = () => {
             GitHub
           </a>
           <a 
-            href="/resume.pdf" 
+            href="/Anushka_Joshi_Resume.pdf" 
             target="_blank" 
             rel="noopener noreferrer" 
             className="hover:text-accent transition-colors"
           >
-            Resume
+            View Resume
           </a>
         </div>
       </footer>

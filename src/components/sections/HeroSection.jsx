@@ -96,7 +96,11 @@ const HeroSection = () => {
               <a href="#projects" className="border-b border-deep-dark pb-1 hover:text-accent hover:border-accent transition-colors">
                 [ View Projects ]
               </a>
-              <a href="/resume.pdf" target="_blank" className="border-b border-deep-dark pb-1 hover:text-accent hover:border-accent transition-colors">
+              <a 
+                href="/Anushka_Joshi_Resume.pdf" 
+                download="Anushka_Joshi_Resume.pdf" 
+                className="border-b border-deep-dark pb-1 hover:text-accent hover:border-accent transition-colors"
+              >
                 [ Download Resume ]
               </a>
             </motion.div>
