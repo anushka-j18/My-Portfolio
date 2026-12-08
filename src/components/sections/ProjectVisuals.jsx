@@ -56,7 +56,59 @@ export const AiEvaluationVisual = () => (
   </div>
 );
 
-// Visual 2: Nucleus - GenAI Context Compression Engine
+// Visual 2: MYRAA - Paytm Build for India AI Hackathon (Finalist)
+export const MyraaPaytmVisual = () => (
+  <div className="w-full h-full min-h-[280px] bg-gradient-to-br from-[#171214] to-[#0f0d0e] p-6 flex flex-col justify-between text-off-white relative overflow-hidden select-none border border-[#7A1F2B]/40 rounded-sm">
+    <div className="absolute inset-0 bg-[radial-gradient(#7A1F2B_1px,transparent_1px)] [background-size:18px_18px] opacity-25" />
+
+    {/* Header Status */}
+    <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-3 gap-2">
+      <div className="flex items-center gap-2">
+        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+        <span className="text-[10px] uppercase font-mono tracking-widest text-white/80">MYRAA · Voice + Policy AI</span>
+      </div>
+      <span className="text-[10px] font-mono uppercase bg-[#7A1F2B] text-white px-2.5 py-0.5 rounded border border-[#c75d69]/40 font-semibold">
+        🏆 Finalist · Team PANTHERS
+      </span>
+    </div>
+
+    {/* Center Autonomous Verification & Guardrail Pipeline */}
+    <div className="relative z-10 my-auto py-2 space-y-2.5">
+      <div className="bg-white/5 border border-white/10 rounded p-3 backdrop-blur-sm">
+        <div className="flex items-center justify-between text-[10px] font-mono text-white/50 border-b border-white/10 pb-1.5 mb-2">
+          <span>THEME: AUTONOMOUS AI TEAMMATES</span>
+          <span className="text-sky-300">PAYTM AI HACKATHON 2026</span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2 text-left mb-2">
+          <div className="bg-black/30 p-2 rounded border border-white/5">
+            <div className="text-[9px] font-mono text-white/50 uppercase">Switch vs Ledger Check</div>
+            <div className="text-[11px] font-serif text-white mt-0.5">Dual-Side Verification</div>
+            <div className="text-[9px] font-mono text-amber-300 mt-1">Screenshot ≠ Proof (R27)</div>
+          </div>
+          <div className="bg-black/30 p-2 rounded border border-[#7A1F2B]/40">
+            <div className="text-[9px] font-mono text-[#e27380] uppercase">Policy Guardrails</div>
+            <div className="text-[11px] font-serif text-white mt-0.5">Deterministic Tiers</div>
+            <div className="text-[9px] font-mono text-rose-300 mt-1">Refunds Blocked in Code</div>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between text-[10px] font-mono bg-[#7A1F2B]/20 border border-[#7A1F2B]/40 rounded px-2.5 py-1.5">
+          <span className="text-white/85">Complaint Case: MYR-2026</span>
+          <span className="text-emerald-300">Ops Console + Playwright Bot</span>
+        </div>
+      </div>
+    </div>
+
+    {/* Footer Stack */}
+    <div className="relative z-10 flex items-center justify-between text-[10px] font-mono text-white/60 pt-3 border-t border-white/10">
+      <span>GEMINI LIVE • EXPRESS • WS</span>
+      <span className="text-[#e27380]">SUPABASE • HUMAN COPILOT</span>
+    </div>
+  </div>
+);
+
+// Visual 3: Nucleus - GenAI Context Compression Engine
 export const NucleusVisual = () => (
   <div className="w-full h-full min-h-[280px] bg-gradient-to-br from-[#0d131f] to-[#080b12] p-6 flex flex-col justify-between text-off-white relative overflow-hidden select-none border border-cyan-900/40 rounded-sm">
     <div className="absolute inset-0 bg-[linear-gradient(to_right,#152033_1px,transparent_1px),linear-gradient(to_bottom,#152033_1px,transparent_1px)] bg-[size:24px_24px] opacity-40" />

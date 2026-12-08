@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   AiEvaluationVisual,
+  MyraaPaytmVisual,
   NucleusVisual,
   FactForgeVisual,
   EcommerceVisual,
@@ -51,6 +52,38 @@ const projects = [
   },
   {
     id: '02',
+    title: 'MYRAA — Paytm Build for India AI Hackathon',
+    subtitle: 'Autonomous AI Teammate for Digital Payments & Resolution',
+    filterCategories: ['AI / GenAI', 'Full Stack', 'Backend Engineering'],
+    note: '🏆 Paytm Build for India AI Hackathon – Finalist',
+    metaTags: [
+      'Hackathon: Paytm Build for India 2026',
+      'Theme: Autonomous AI Teammates',
+      'Team: PANTHERS'
+    ],
+    description:
+      'Autonomous AI support teammate for merchants and customers built around Gemini Live voice workflows, deterministic policy guardrails, dual-side payment verification, and human-in-the-loop escalation.',
+    tech: ['React 19', 'TypeScript', 'Node.js', 'Express', 'WebSockets', 'Gemini Live API', 'Supabase Postgres', 'Playwright'],
+    highlights: [
+      'Dual-side verification matching payment switch records against merchant ledgers, treating screenshots as unverified until backend confirmation.',
+      'Code-enforced deterministic policy engine (AUTO / APPROVAL / ESCALATE / BLOCKED) blocking unauthorized refunds with searchable audit logs.',
+      'End-to-end complaint lifecycle (MYR-YYYY-NNNNN), shared voice/chat memory, Playwright bank-portal automation, and Supervisor Ops console.'
+    ],
+    extendedFeatures: [
+      'Gemini Live voice & text workflows (Hindi/Hinglish/English) sharing persistent Supabase conversation history and vision UTR extraction.',
+      'Persistent overdue case monitoring with exponential backoff, human copilot call takeover, and first-click-wins supervisor approvals.'
+    ],
+    challenges: [
+      'Enforcing code-level guardrails so LLM tool calls cannot bypass supervisor approval tiers or initiate unauthorized refunds.',
+      'Synchronizing real-time WebSocket voice transcripts, live policy action events, and human copilot handoffs across customer, merchant, and ops apps.'
+    ],
+    timeline: { duration: 'Hackathon Finale', period: 'Paytm Build for India AI Hackathon 2026' },
+    githubLink: 'https://github.com/anushka-j18/Paytm-Finale-Submission-Theme-3-',
+    liveLink: 'https://paytm-finale-submission-theme-3.vercel.app',
+    VisualComponent: MyraaPaytmVisual,
+  },
+  {
+    id: '03',
     title: 'Nucleus',
     subtitle: 'GenAI Context Compression Engine',
     filterCategories: ['AI / GenAI', 'Backend Engineering'],
@@ -75,7 +108,7 @@ const projects = [
     VisualComponent: NucleusVisual,
   },
   {
-    id: '03',
+    id: '04',
     title: 'FactForge',
     subtitle: 'AI-Powered Fact Verification System',
     filterCategories: ['AI / GenAI', 'Full Stack'],
@@ -100,7 +133,7 @@ const projects = [
     VisualComponent: FactForgeVisual,
   },
   {
-    id: '04',
+    id: '05',
     title: 'XURVA',
     subtitle: 'High-Performance E-Commerce Platform',
     filterCategories: ['Full Stack'],
@@ -127,7 +160,7 @@ const projects = [
     VisualComponent: EcommerceVisual,
   },
   {
-    id: '05',
+    id: '06',
     title: 'Study Planner',
     subtitle: 'Smart Student Productivity Web App',
     filterCategories: ['Full Stack'],
@@ -154,7 +187,7 @@ const projects = [
     VisualComponent: StudyPlannerVisual,
   },
   {
-    id: '06',
+    id: '07',
     title: 'Histori.Ai',
     subtitle: 'AI-Powered Heritage & Monument Discovery',
     filterCategories: ['AI / GenAI', 'Computer Vision'],
@@ -179,7 +212,7 @@ const projects = [
     VisualComponent: HistoriAiVisual,
   },
   {
-    id: '07',
+    id: '08',
     title: 'OrthoScan',
     subtitle: 'AI-Based Orthopedic Image Analysis',
     filterCategories: ['AI / GenAI', 'Computer Vision'],
@@ -204,7 +237,7 @@ const projects = [
     VisualComponent: OrthoScanVisual,
   },
   {
-    id: '08',
+    id: '09',
     title: 'Badminton Score Counter',
     subtitle: 'Responsive Match-Tracking Web App',
     filterCategories: ['Full Stack'],
@@ -308,17 +341,28 @@ const EngineeringStories = () => {
 
                 {/* Story Content */}
                 <div className="w-full lg:w-1/2 flex flex-col justify-center xl:px-8">
-                  <div className="flex items-center justify-between gap-4 mb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <span className="text-accent font-serif text-2xl italic">No. {project.id}</span>
                     {project.note && (
-                      <span className="text-[11px] font-mono tracking-wider uppercase text-accent font-semibold px-2.5 py-0.5 bg-accent/5 rounded border border-accent/20">
+                      <span className="text-[11px] font-mono tracking-wider uppercase text-accent font-semibold px-2.5 py-0.5 bg-accent/10 rounded border border-accent/30">
                         {project.note}
                       </span>
                     )}
                   </div>
 
                   <h3 className="text-3xl md:text-4xl font-serif mb-1 leading-tight">{project.title}</h3>
-                  <h4 className="text-xs md:text-sm font-medium text-deep-dark/60 mb-4 uppercase tracking-wider">{project.subtitle}</h4>
+                  <h4 className="text-xs md:text-sm font-medium text-deep-dark/60 mb-3 uppercase tracking-wider">{project.subtitle}</h4>
+
+                  {project.metaTags && (
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-deep-dark/70 mb-4">
+                      {project.metaTags.map((tag, idx) => (
+                        <React.Fragment key={tag}>
+                          {idx > 0 && <span className="text-accent/50">•</span>}
+                          <span>{tag}</span>
+                        </React.Fragment>
+                      ))}
+                    </div>
+                  )}
 
                   {/* Crisp 2-line description */}
                   <p className="text-base text-deep-dark/80 leading-relaxed mb-5 font-serif">
