@@ -16,10 +16,10 @@ const EditorsNote = () => {
         <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-start">
           
           {/* Portrait Image */}
-          <div className="w-full lg:w-5/12 aspect-[4/5] relative group shrink-0 bg-off-white/5">
+          <div className="w-full lg:w-5/12 aspect-[3/4] relative group shrink-0 bg-off-white/5">
             <img 
-              src="/portrait.png" 
-              alt="Anushka Joshi" 
+              src="/about-photo.jpg" 
+              alt="Anushka Joshi with trophy at VIT Bhopal" 
               className="w-full h-full object-cover grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-1000"
             />
             <div className="absolute -bottom-6 -right-6 w-full h-full border border-off-white/10 -z-10"></div>

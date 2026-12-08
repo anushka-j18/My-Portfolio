@@ -21,8 +21,8 @@ const About = () => {
           </h2>
           <div className="w-16 h-[1px] bg-deep-dark/20 mb-8"></div>
           <img 
-            src="/portrait.png" 
-            alt="Anushka Joshi" 
+            src="/about-photo.jpg" 
+            alt="Anushka Joshi with trophy at VIT Bhopal" 
             className="w-full aspect-[3/4] object-cover grayscale mb-6"
           />
           <p className="text-sm uppercase tracking-widest text-deep-dark/50">Issue 01 Contributor</p>
