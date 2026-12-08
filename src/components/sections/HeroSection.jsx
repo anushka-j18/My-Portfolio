@@ -20,7 +20,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, delay: 0.2 }}
-          className="hidden xl:flex flex-col justify-between w-56 shrink-0 border-r border-deep-dark/10 pr-6 py-8"
+          className="hidden xl:flex flex-col justify-between w-64 shrink-0 border-r border-deep-dark/10 pr-6 py-8"
         >
           <div>
             <p className="text-xs font-semibold tracking-widest-lg uppercase text-accent mb-8">The Developer</p>
@@ -31,6 +31,7 @@ const HeroSection = () => {
               <li>Backend & System Design</li>
               <li>Hackathon Runner-Up</li>
               <li>InnovaHack Finalist</li>
+              <li className="whitespace-nowrap">Paytm AI Build for India Finalist</li>
             </ul>
           </div>
           <div className="text-xs tracking-widest uppercase text-deep-dark/40 font-semibold">
