@@ -48,7 +48,7 @@ const EditorsNote = () => {
             {/* Signature */}
             <div className="mt-8 pt-6 border-t border-off-white/10">
               <p className="font-serif text-2xl italic text-off-white">Anushka Joshi</p>
-              <p className="text-xs tracking-widest uppercase text-off-white/40 mt-1">Full-Stack Engineer & AI Builder</p>
+              <p className="text-xs tracking-widest uppercase text-off-white/40 mt-1">B.TECH CSE CORE · VIT BHOPAL</p>
             </div>
             
           </div>
