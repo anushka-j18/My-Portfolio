@@ -52,30 +52,30 @@ const projects = [
   },
   {
     id: '02',
-    title: 'MYRAA — Paytm Build for India AI Hackathon',
+    title: 'MYRAA',
     subtitle: 'Autonomous AI Teammate for Digital Payments & Resolution',
     filterCategories: ['AI / GenAI', 'Full Stack', 'Backend Engineering'],
-    note: 'Paytm Build for India AI Hackathon – Finalist',
+    note: 'FINALIST • Paytm Build for India AI Hackathon 2026',
     metaTags: [
-      'Hackathon: Paytm Build for India 2026',
+      'Team: PANTHERS',
       'Theme: Autonomous AI Teammates',
-      'Team: PANTHERS'
+      '10 Indian Languages'
     ],
     description:
-      'Autonomous AI support teammate for merchants and customers built around Gemini Live voice workflows, deterministic policy guardrails, dual-side payment verification, and human-in-the-loop escalation.',
+      'Multilingual voice-first AI teammate supporting 10 Indian languages via Gemini Live, engineered with dual-side payment verification, deterministic policy guardrails, and human-in-the-loop escalation.',
     tech: ['React 19', 'TypeScript', 'Node.js', 'Express', 'WebSockets', 'Gemini Live API', 'Supabase Postgres', 'Playwright'],
     highlights: [
-      'Dual-side verification matching payment switch records against merchant ledgers, treating screenshots as unverified until backend confirmation.',
-      'Code-enforced deterministic policy engine (AUTO / APPROVAL / ESCALATE / BLOCKED) blocking unauthorized refunds with searchable audit logs.',
-      'End-to-end complaint lifecycle (MYR-YYYY-NNNNN), shared voice/chat memory, Playwright bank-portal automation, and Supervisor Ops console.'
+      'Gemini Live Voice & 10-Language Support: Real-time voice and text assistance across 10 Indian languages (English, Hindi/Hinglish, Marathi, Gujarati, Tamil, Telugu, Bengali, Kannada, Malayalam, Punjabi) sharing unified memory.',
+      'Dual-Side Payment Verification: Cross-checks sender payment switch records against merchant ledgers, treating uploaded screenshots strictly as unverified until backend confirmation.',
+      'Deterministic Policy Guardrails & Escalation: Code-enforced decision tiers (AUTO / APPROVAL / ESCALATE / BLOCKED) preventing unauthorized refunds, paired with Playwright bank-portal automation and human copilot takeover.'
     ],
     extendedFeatures: [
-      'Gemini Live voice & text workflows (Hindi/Hinglish/English) sharing persistent Supabase conversation history and vision UTR extraction.',
-      'Persistent overdue case monitoring with exponential backoff, human copilot call takeover, and first-click-wins supervisor approvals.'
+      'Persistent complaint lifecycle tracking (MYR-YYYY-NNNNN) with duplicate prevention, searchable audit logs, and Gemini vision UTR extraction.',
+      'Automated overdue monitoring with exponential backoff, first-click-wins supervisor approvals, and synchronized Supervisor Ops console.'
     ],
     challenges: [
       'Enforcing code-level guardrails so LLM tool calls cannot bypass supervisor approval tiers or initiate unauthorized refunds.',
-      'Synchronizing real-time WebSocket voice transcripts, live policy action events, and human copilot handoffs across customer, merchant, and ops apps.'
+      'Maintaining strict active-language lock and real-time WebSocket voice/chat synchronization across customer, merchant, and ops views.'
     ],
     timeline: { duration: 'Hackathon Finale', period: 'Paytm Build for India AI Hackathon 2026' },
     githubLink: 'https://github.com/anushka-j18/Paytm-Finale-Submission-Theme-3-',

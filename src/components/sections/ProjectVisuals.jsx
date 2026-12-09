@@ -61,14 +61,13 @@ export const MyraaPaytmVisual = () => (
   <div className="w-full h-full min-h-[280px] bg-gradient-to-br from-[#171214] to-[#0f0d0e] p-6 flex flex-col justify-between text-off-white relative overflow-hidden select-none border border-[#7A1F2B]/40 rounded-sm">
     <div className="absolute inset-0 bg-[radial-gradient(#7A1F2B_1px,transparent_1px)] [background-size:18px_18px] opacity-25" />
 
-    {/* Header Status */}
-    <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-3 gap-2">
-      <div className="flex items-center gap-2">
-        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-        <span className="text-[10px] uppercase font-mono tracking-widest text-white/80">MYRAA · Voice + Policy AI</span>
-      </div>
+    {/* Header Status (padded left to clear Fig. badge) */}
+    <div className="relative z-10 flex items-center justify-end border-b border-white/10 pb-3 gap-2 pl-16">
+      <span className="text-[10px] uppercase font-mono tracking-wider text-white/70 hidden sm:inline">
+        10 Indian Languages · Gemini Live
+      </span>
       <span className="text-[10px] font-mono uppercase bg-[#7A1F2B] text-white px-2.5 py-0.5 rounded border border-[#c75d69]/40 font-semibold">
-        Finalist · Team PANTHERS
+        FINALIST · Team PANTHERS
       </span>
     </div>
 
