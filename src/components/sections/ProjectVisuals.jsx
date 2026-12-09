@@ -216,6 +216,107 @@ export const FactForgeVisual = () => (
   </div>
 );
 
+const ScreenshotGalleryVisual = ({
+  screens,
+  projectLabel,
+  badgeText,
+  badgeClassName,
+  containerClassName,
+  patternClassName,
+  footerText,
+  viewportBgClass = 'bg-[#111111]',
+  activeTabClassName = 'bg-[#7A1F2B] text-white border-[#c75d69]/60 font-semibold',
+}) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const current = screens[activeIndex];
+
+  const prev = () => setActiveIndex((i) => (i - 1 + screens.length) % screens.length);
+  const next = () => setActiveIndex((i) => (i + 1) % screens.length);
+
+  return (
+    <div className={`w-full h-full min-h-[280px] p-4 md:p-5 flex flex-col justify-between text-off-white relative overflow-hidden select-none rounded-sm ${containerClassName}`}>
+      <div className={`absolute inset-0 ${patternClassName}`} />
+
+      {/* Top Bar (left padded to clear Fig. badge) */}
+      <div className="relative z-10 flex items-center justify-end gap-2 border-b border-white/10 pb-2.5 pl-16">
+        <span className="text-[10px] font-mono uppercase tracking-wider text-white/60 hidden sm:inline">
+          {projectLabel} · {activeIndex + 1}/{screens.length}
+        </span>
+        <span className={`text-[10px] font-mono px-2 py-0.5 rounded border ${badgeClassName}`}>
+          {badgeText}
+        </span>
+      </div>
+
+      {/* Live Screenshot Viewport */}
+      <div className="relative z-10 my-auto py-2">
+        <div className={`relative w-full aspect-[16/9] rounded overflow-hidden border border-white/15 shadow-lg ${viewportBgClass}`}>
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={current.id}
+              src={current.src}
+              alt={`${projectLabel} — ${current.caption}`}
+              initial={{ opacity: 0.4 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0.4 }}
+              transition={{ duration: 0.25 }}
+              className="w-full h-full object-cover object-top"
+            />
+          </AnimatePresence>
+
+          <button
+            type="button"
+            onClick={prev}
+            aria-label="Previous screenshot"
+            className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-deep-dark/75 hover:bg-accent text-white text-xs flex items-center justify-center backdrop-blur-sm border border-white/15 transition-colors cursor-pointer"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            onClick={next}
+            aria-label="Next screenshot"
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-deep-dark/75 hover:bg-accent text-white text-xs flex items-center justify-center backdrop-blur-sm border border-white/15 transition-colors cursor-pointer"
+          >
+            ›
+          </button>
+
+          <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between pointer-events-none">
+            <span className="text-[10px] font-mono bg-deep-dark/80 text-white/90 px-2 py-0.5 rounded backdrop-blur-sm border border-white/10">
+              {current.caption}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Screen Switcher Tabs */}
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-white/10">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {screens.map((screen, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={screen.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded border transition-colors cursor-pointer ${
+                  isActive
+                    ? activeTabClassName
+                    : 'bg-white/5 text-white/60 border-white/10 hover:text-white hover:border-white/25'
+                }`}
+              >
+                {screen.label}
+              </button>
+            );
+          })}
+        </div>
+        <span className="text-[9px] font-mono uppercase tracking-widest text-white/45 hidden sm:inline">
+          {footerText}
+        </span>
+      </div>
+    </div>
+  );
+};
+
 const XURVA_SCREENS = [
   {
     id: 'storefront',
@@ -244,147 +345,59 @@ const XURVA_SCREENS = [
 ];
 
 // Visual 4: Full-Stack E-Commerce Platform (XURVA)
-export const EcommerceVisual = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const current = XURVA_SCREENS[activeIndex];
+export const EcommerceVisual = () => (
+  <ScreenshotGalleryVisual
+    screens={XURVA_SCREENS}
+    projectLabel="XURVA UI"
+    badgeText="1st Runner-Up · Linpack"
+    badgeClassName="bg-[#7A1F2B] text-white border-[#c75d69]/40"
+    containerClassName="bg-gradient-to-br from-[#1a1415] to-[#111111] border border-rose-900/30"
+    patternClassName="bg-[radial-gradient(#7A1F2B_1px,transparent_1px)] [background-size:20px_20px] opacity-20"
+    viewportBgClass="bg-[#f7f5f2]"
+    footerText="MERN • Stripe"
+  />
+);
 
-  const prev = () => setActiveIndex((i) => (i - 1 + XURVA_SCREENS.length) % XURVA_SCREENS.length);
-  const next = () => setActiveIndex((i) => (i + 1) % XURVA_SCREENS.length);
-
-  return (
-    <div className="w-full h-full min-h-[280px] bg-gradient-to-br from-[#1a1415] to-[#111111] p-4 md:p-5 flex flex-col justify-between text-off-white relative overflow-hidden select-none border border-rose-900/30 rounded-sm">
-      <div className="absolute inset-0 bg-[radial-gradient(#7A1F2B_1px,transparent_1px)] [background-size:20px_20px] opacity-20" />
-
-      {/* Top Bar (left padded to avoid colliding with Fig. badge) */}
-      <div className="relative z-10 flex items-center justify-end gap-2 border-b border-white/10 pb-2.5 pl-16">
-        <span className="text-[10px] font-mono uppercase tracking-wider text-white/60 hidden sm:inline">
-          XURVA UI · {activeIndex + 1}/{XURVA_SCREENS.length}
-        </span>
-        <span className="text-[10px] font-mono bg-[#7A1F2B] text-white px-2 py-0.5 rounded border border-[#c75d69]/40">
-          1st Runner-Up · Linpack
-        </span>
-      </div>
-
-      {/* Live Screenshot Viewport */}
-      <div className="relative z-10 my-auto py-2">
-        <div className="relative w-full aspect-[16/9] rounded overflow-hidden border border-white/15 bg-[#f7f5f2] shadow-lg group/frame">
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={current.id}
-              src={current.src}
-              alt={`XURVA — ${current.caption}`}
-              initial={{ opacity: 0.4 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0.4 }}
-              transition={{ duration: 0.25 }}
-              className="w-full h-full object-cover object-top"
-            />
-          </AnimatePresence>
-
-          {/* Left/Right Navigation Controls */}
-          <button
-            type="button"
-            onClick={prev}
-            aria-label="Previous screenshot"
-            className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-deep-dark/75 hover:bg-accent text-white text-xs flex items-center justify-center backdrop-blur-sm border border-white/15 transition-colors cursor-pointer"
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            onClick={next}
-            aria-label="Next screenshot"
-            className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-deep-dark/75 hover:bg-accent text-white text-xs flex items-center justify-center backdrop-blur-sm border border-white/15 transition-colors cursor-pointer"
-          >
-            ›
-          </button>
-
-          {/* Subtle Bottom Caption */}
-          <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between pointer-events-none">
-            <span className="text-[10px] font-mono bg-deep-dark/80 text-white/90 px-2 py-0.5 rounded backdrop-blur-sm border border-white/10">
-              {current.caption}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Screen Switcher Tabs */}
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-white/10">
-        <div className="flex flex-wrap items-center gap-1.5">
-          {XURVA_SCREENS.map((screen, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <button
-                key={screen.id}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded border transition-colors cursor-pointer ${
-                  isActive
-                    ? 'bg-[#7A1F2B] text-white border-[#c75d69]/60 font-semibold'
-                    : 'bg-white/5 text-white/60 border-white/10 hover:text-white hover:border-white/25'
-                }`}
-              >
-                {screen.label}
-              </button>
-            );
-          })}
-        </div>
-        <span className="text-[9px] font-mono uppercase tracking-widest text-white/45 hidden sm:inline">
-          MERN • Stripe
-        </span>
-      </div>
-    </div>
-  );
-};
+const STUDY_PLANNER_SCREENS = [
+  {
+    id: 'dashboard',
+    label: 'Dashboard',
+    src: '/studyplanner-dashboard.png',
+    caption: 'Academic Overview, Stats & Weekly Schedule',
+  },
+  {
+    id: 'timer',
+    label: 'Timetable',
+    src: '/studyplanner-timer.png',
+    caption: 'Drag-and-Drop Timetable & 25:00 Pomodoro Timer',
+  },
+  {
+    id: 'assignments',
+    label: 'Assignments',
+    src: '/studyplanner-assignments.png',
+    caption: 'Priority Assignment & Subtask Progress Tracker',
+  },
+  {
+    id: 'grades',
+    label: 'Grades',
+    src: '/studyplanner-grades.png',
+    caption: 'Weighted Course Grade Calculator & Predictor',
+  },
+];
 
 // Visual 5: Smart Study Planner
 export const StudyPlannerVisual = () => (
-  <div className="w-full h-full min-h-[280px] bg-gradient-to-br from-[#121816] to-[#0d1210] p-6 flex flex-col justify-between text-off-white relative overflow-hidden select-none border border-emerald-900/30 rounded-sm">
-    <div className="absolute inset-0 bg-[linear-gradient(to_right,#1b2b22_1px,transparent_1px),linear-gradient(to_bottom,#1b2b22_1px,transparent_1px)] bg-[size:20px_20px] opacity-30" />
-
-    <div className="relative z-10 flex items-center justify-between border-b border-emerald-800/30 pb-3">
-      <div className="flex items-center gap-2">
-        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-        <span className="text-[10px] uppercase font-mono tracking-widest text-emerald-300">Student Productivity</span>
-      </div>
-      <span className="text-[10px] font-mono bg-emerald-500/20 text-emerald-200 px-2 py-0.5 rounded border border-emerald-500/40">
-        PromptX Winner (75 Min)
-      </span>
-    </div>
-
-    {/* Timetable & Pomodoro Visual */}
-    <div className="relative z-10 my-auto py-2">
-      <div className="grid grid-cols-2 gap-2">
-        <div className="bg-white/5 border border-white/10 rounded p-3">
-          <div className="text-[9px] font-mono text-emerald-400 uppercase mb-1">Weekly Timetable</div>
-          <div className="space-y-1 text-[11px] font-mono">
-            <div className="bg-emerald-500/10 text-emerald-200 px-1.5 py-0.5 rounded border border-emerald-500/20">
-              09:00 Deep Learning
-            </div>
-            <div className="bg-white/5 text-white/80 px-1.5 py-0.5 rounded">
-              11:30 Distributed Sys
-            </div>
-            <div className="bg-amber-500/10 text-amber-200 px-1.5 py-0.5 rounded border border-amber-500/20">
-              14:00 Lab Assignment
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-white/5 border border-white/10 rounded p-3 flex flex-col items-center justify-center text-center">
-          <div className="w-12 h-12 rounded-full border-2 border-emerald-400/80 flex items-center justify-center font-mono text-sm font-bold text-white mb-1 shadow-[0_0_12px_rgba(52,211,153,0.3)]">
-            25:00
-          </div>
-          <span className="text-[9px] font-mono uppercase text-emerald-300">Pomodoro Timer</span>
-          <span className="text-[9px] text-white/50 font-mono mt-0.5">Grade Calc Active</span>
-        </div>
-      </div>
-    </div>
-
-    <div className="relative z-10 flex items-center justify-between text-[10px] font-mono text-white/60 pt-3 border-t border-emerald-800/30">
-      <span>NEXT.JS 14 • SUPABASE • SHADCN</span>
-      <span className="text-emerald-300">DRAG & DROP READY</span>
-    </div>
-  </div>
+  <ScreenshotGalleryVisual
+    screens={STUDY_PLANNER_SCREENS}
+    projectLabel="StudyPlanner UI"
+    badgeText="PromptX Winner (75 Min)"
+    badgeClassName="bg-emerald-500/20 text-emerald-200 border-emerald-500/40"
+    containerClassName="bg-gradient-to-br from-[#121816] to-[#0d1210] border border-emerald-900/30"
+    patternClassName="bg-[linear-gradient(to_right,#1b2b22_1px,transparent_1px),linear-gradient(to_bottom,#1b2b22_1px,transparent_1px)] bg-[size:20px_20px] opacity-30"
+    viewportBgClass="bg-[#111111]"
+    activeTabClassName="bg-emerald-500/25 text-emerald-100 border-emerald-400/60 font-semibold"
+    footerText="Next.js • Supabase"
+  />
 );
 
 // Visual 6: Histori.Ai - Heritage & Monument Discovery
