@@ -107,7 +107,7 @@ const HeroSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 1.0 }}
-              className="mt-12 pt-6 border-t border-deep-dark/10 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-lg"
+              className="mt-12 pt-6 border-t border-deep-dark/10 grid grid-cols-3 gap-4 sm:gap-8 max-w-md"
             >
               <div>
                 <div className="text-2xl font-serif text-deep-dark mb-0.5">8+</div>
@@ -116,10 +116,6 @@ const HeroSection = () => {
               <div>
                 <div className="text-2xl font-serif text-deep-dark mb-0.5">3x</div>
                 <div className="text-[10px] tracking-widest uppercase font-semibold text-deep-dark/50">Hackathon Honors</div>
-              </div>
-              <div>
-                <div className="text-2xl font-serif text-deep-dark mb-0.5">300+</div>
-                <div className="text-[10px] tracking-widest uppercase font-semibold text-deep-dark/50">DSA Problems</div>
               </div>
               <div>
                 <div className="text-2xl font-serif text-deep-dark mb-0.5">Solo</div>
