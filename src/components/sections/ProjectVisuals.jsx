@@ -170,13 +170,12 @@ export const FactForgeVisual = () => (
   <div className="w-full h-full min-h-[280px] bg-gradient-to-br from-[#12161f] to-[#0c0d12] p-6 flex flex-col justify-between text-off-white relative overflow-hidden select-none border border-violet-900/30 rounded-sm">
     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-violet-900/20 via-transparent to-transparent opacity-50" />
 
-    <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-3">
-      <div className="flex items-center gap-2">
-        <span className="w-2 h-2 rounded-full bg-violet-400 animate-pulse" />
-        <span className="text-[10px] uppercase font-mono tracking-widest text-violet-300">Multi-Agent Swarm</span>
-      </div>
+    <div className="relative z-10 flex items-center justify-end border-b border-white/10 pb-3 gap-2 pl-16">
+      <span className="text-[10px] uppercase font-mono tracking-wider text-violet-300 hidden sm:inline">
+        Multi-Agent Swarm
+      </span>
       <span className="text-[10px] font-mono bg-violet-500/20 text-violet-200 px-2 py-0.5 rounded border border-violet-500/30">
-        Grok API + OCR
+        Capstone · Grok API + OCR
       </span>
     </div>
 

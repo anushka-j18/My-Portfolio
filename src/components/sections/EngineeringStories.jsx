@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   AiEvaluationVisual,
@@ -110,26 +110,34 @@ const projects = [
   {
     id: '04',
     title: 'FactForge',
-    subtitle: 'AI-Powered Fact Verification System',
+    subtitle: 'AI-Powered Fact Verification Platform',
     filterCategories: ['AI / GenAI', 'Full Stack'],
-    note: 'Multi-Agent AI Architecture',
+    note: 'Academic Capstone Project',
+    metaTags: [
+      'Category: Academic Capstone Project',
+      'Duration: July 2026 – March 2027'
+    ],
     description:
-      'Autonomous multi-agent platform coordinating specialized AI agents to cross-examine digital claims, analyze evidence, and generate transparent confidence ratings.',
-    tech: ['Next.js', 'React.js', 'FastAPI', 'Python', 'PostgreSQL', 'Grok API', 'OCR'],
+      'An AI-powered fact verification platform that researches claims across multiple sources, independently verifies information, and generates citation-backed reports with confidence scores.',
+    tech: ['Next.js', 'React.js', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'Grok API', 'OCR'],
     highlights: [
-      'Multi-agent architecture coordinating dedicated Retrieval, Verification, and Synthesis agents.',
-      'Automated evidence cross-referencing generating calibrated, objective confidence ratings.',
-      'Centralized orchestration state machine with transition tracking and structured audit logging.'
+      'Multi-agent research and information retrieval.',
+      'Independent claim verification across multiple sources.',
+      'Citation-backed report generation.',
+      'Confidence scoring and orchestration using a state-based workflow.'
     ],
     extendedFeatures: [
-      'Local LLM inference and OCR exploration for offline document fact-checking.',
-      'Conflict resolution algorithms for reconciling contradictory source claims.'
+      'Local LLM inference and OCR exploration for structured document verification.',
+      'Centralized state-transition tracking and structured audit logging across verification runs.'
     ],
     challenges: [
-      'Orchestrating concurrent agent tasks without race conditions or state desynchronization.',
-      'Synthesizing conflicting evidentiary sources into calibrated confidence ratings.'
+      'Orchestrating concurrent agent tasks cleanly within a state-based workflow.',
+      'Synthesizing conflicting evidentiary sources into calibrated, citation-backed confidence ratings.'
     ],
-    timeline: { duration: 'Multi-Agent AI', period: 'Research & Production' },
+    timeline: { duration: 'Academic Capstone Project', period: 'July 2026 – March 2027' },
+    githubLink: 'https://github.com/anushka-j18/FactForge-',
+    liveLink: 'https://factforge-gules.vercel.app/',
+    finalReportUrl: '/FactForge_Final_Report.pdf',
     VisualComponent: FactForgeVisual,
   },
   {
@@ -264,6 +272,46 @@ const projects = [
     VisualComponent: BadmintonVisual,
   }
 ];
+
+const FinalReportAction = ({ url }) => {
+  const [isAvailable, setIsAvailable] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch(url, { method: 'HEAD' })
+      .then((res) => {
+        const contentType = res.headers.get('content-type') || '';
+        if (active && res.ok && contentType.toLowerCase().includes('pdf')) {
+          setIsAvailable(true);
+        }
+      })
+      .catch(() => {
+        if (active) setIsAvailable(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [url]);
+
+  if (!isAvailable) {
+    return (
+      <span className="text-[11px] font-mono tracking-wider uppercase text-deep-dark/50 border border-deep-dark/15 px-2.5 py-0.5 rounded bg-deep-dark/[0.02]">
+        Final Report Coming Soon
+      </span>
+    );
+  }
+
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-xs font-semibold tracking-widest uppercase border-b border-accent pb-0.5 text-accent hover:opacity-80 transition-opacity"
+    >
+      View Final Project Report ↗
+    </a>
+  );
+};
 
 const EngineeringStories = () => {
   const [selectedFilter, setSelectedFilter] = useState('All');
@@ -457,7 +505,10 @@ const EngineeringStories = () => {
                       <span>{isExpanded ? '▴' : '▾'}</span>
                     </button>
 
-                    <div className="flex items-center gap-5">
+                    <div className="flex flex-wrap items-center gap-5">
+                      {project.finalReportUrl && (
+                        <FinalReportAction url={project.finalReportUrl} />
+                      )}
                       {project.githubLink && (
                         <a 
                           href={project.githubLink} 
