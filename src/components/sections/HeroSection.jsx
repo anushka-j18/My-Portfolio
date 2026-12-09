@@ -93,9 +93,6 @@ const HeroSection = () => {
               transition={{ duration: 1, delay: 0.9 }}
               className="flex flex-wrap gap-6 text-sm font-semibold tracking-widest uppercase"
             >
-              <a href="#projects" className="border-b border-deep-dark pb-1 hover:text-accent hover:border-accent transition-colors">
-                [ View Projects ]
-              </a>
               <a 
                 href="/Anushka_Joshi_Resume.pdf" 
                 target="_blank" 
