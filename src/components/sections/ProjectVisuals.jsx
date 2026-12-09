@@ -259,7 +259,7 @@ const ScreenshotGalleryVisual = ({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0.4 }}
               transition={{ duration: 0.25 }}
-              className="w-full h-full object-cover object-top"
+              className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
             />
           </AnimatePresence>
 
