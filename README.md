@@ -81,12 +81,6 @@ npm run dev
 
 Open the local URL displayed in your terminal.
 
-## Connect With Me
-
-- **Portfolio:** YOUR_PORTFOLIO_URL
-- **GitHub:** YOUR_GITHUB_URL
-- **LinkedIn:** YOUR_LINKEDIN_URL
-- **Email:** YOUR_EMAIL
 
 ---
 
