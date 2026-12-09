@@ -80,10 +80,10 @@ const HeroSection = () => {
               className="mb-8"
             >
               <p className="text-xl md:text-2xl font-serif text-deep-dark mb-2 font-medium">
-                Full-Stack Engineer & AI Builder
+                Full-Stack Developer & AI Engineer
               </p>
               <p className="text-base text-deep-dark/70 max-w-md leading-relaxed font-serif">
-                Undergraduate in Computer Science & Engineering. Building scalable full-stack web platforms, multi-agent AI systems, and optimized computer vision pipelines.
+                Building end-to-end applications, designing backend systems, and developing AI-powered solutions. I enjoy turning complex ideas into functional products through clean code, thoughtful architecture, and experimentation.
               </p>
             </motion.div>
 
