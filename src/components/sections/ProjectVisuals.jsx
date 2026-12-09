@@ -68,7 +68,7 @@ export const MyraaPaytmVisual = () => (
         <span className="text-[10px] uppercase font-mono tracking-widest text-white/80">MYRAA · Voice + Policy AI</span>
       </div>
       <span className="text-[10px] font-mono uppercase bg-[#7A1F2B] text-white px-2.5 py-0.5 rounded border border-[#c75d69]/40 font-semibold">
-        🏆 Finalist · Team PANTHERS
+        Finalist · Team PANTHERS
       </span>
     </div>
 
@@ -136,11 +136,11 @@ export const NucleusVisual = () => (
         {/* Arrow & Compressor Core */}
         <div className="flex flex-col items-center">
           <motion.div 
-            className="w-10 h-10 rounded-full border border-cyan-400/60 bg-cyan-500/10 flex items-center justify-center text-[10px] font-mono text-cyan-300 mb-1"
+            className="w-10 h-10 rounded-full border border-dashed border-cyan-400/70 bg-cyan-500/10 flex items-center justify-center mb-1"
             animate={{ rotate: 360 }}
             transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
           >
-            ⚡
+            <div className="w-3.5 h-3.5 rounded-full border border-cyan-300" />
           </motion.div>
           <span className="text-[9px] font-mono uppercase text-cyan-300">2-Stage Chunk</span>
         </div>
@@ -262,7 +262,7 @@ export const EcommerceVisual = () => {
           XURVA UI · {activeIndex + 1}/{XURVA_SCREENS.length}
         </span>
         <span className="text-[10px] font-mono bg-[#7A1F2B] text-white px-2 py-0.5 rounded border border-[#c75d69]/40">
-          🏆 1st Runner-Up Linpack
+          1st Runner-Up · Linpack
         </span>
       </div>
 
@@ -349,7 +349,7 @@ export const StudyPlannerVisual = () => (
         <span className="text-[10px] uppercase font-mono tracking-widest text-emerald-300">Student Productivity</span>
       </div>
       <span className="text-[10px] font-mono bg-emerald-500/20 text-emerald-200 px-2 py-0.5 rounded border border-emerald-500/40">
-        🏆 PromptX Winner (75 Min)
+        PromptX Winner (75 Min)
       </span>
     </div>
 

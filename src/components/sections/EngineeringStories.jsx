@@ -26,7 +26,7 @@ const projects = [
     title: 'AI Evaluation System',
     subtitle: 'AI-Powered Answer Sheet Evaluation System',
     filterCategories: ['AI / GenAI', 'Full Stack'],
-    note: '🏆 VolitionSphere Internship • Solo Project',
+    note: 'VolitionSphere Internship • Solo Project',
     description:
       'Full-stack AI platform automating handwritten answer-sheet evaluation using OCR and LLMs, featuring role-based teacher review workflows and verified scoring.',
     tech: ['Next.js', 'React.js', 'FastAPI', 'Python', 'MongoDB', 'OCR', 'LLM APIs'],
@@ -55,7 +55,7 @@ const projects = [
     title: 'MYRAA — Paytm Build for India AI Hackathon',
     subtitle: 'Autonomous AI Teammate for Digital Payments & Resolution',
     filterCategories: ['AI / GenAI', 'Full Stack', 'Backend Engineering'],
-    note: '🏆 Paytm Build for India AI Hackathon – Finalist',
+    note: 'Paytm Build for India AI Hackathon – Finalist',
     metaTags: [
       'Hackathon: Paytm Build for India 2026',
       'Theme: Autonomous AI Teammates',
@@ -87,7 +87,7 @@ const projects = [
     title: 'Nucleus',
     subtitle: 'GenAI Context Compression Engine',
     filterCategories: ['AI / GenAI', 'Backend Engineering'],
-    note: '🏆 InnovaHack Finalist',
+    note: 'InnovaHack Finalist',
     description:
       'High-performance context compression engine that optimizes LLM token efficiency and memory retention through two-stage intelligent semantic chunking.',
     tech: ['Python', 'FastAPI', 'LLMs', 'Embeddings', 'Pydantic'],
@@ -137,7 +137,7 @@ const projects = [
     title: 'XURVA',
     subtitle: 'High-Performance E-Commerce Platform',
     filterCategories: ['Full Stack'],
-    note: '🏆 1st Runner-Up (2nd Prize) • Linpack Hackathon',
+    note: '1st Runner-Up (2nd Prize) • Linpack Hackathon',
     description:
       'Production-grade MERN shopping platform built with atomic inventory management, JWT user authentication, and secure Stripe payment processing.',
     tech: ['React.js', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB', 'Stripe API'],
@@ -164,7 +164,7 @@ const projects = [
     title: 'Study Planner',
     subtitle: 'Smart Student Productivity Web App',
     filterCategories: ['Full Stack'],
-    note: '🏆 PromptX Hackathon Winner (75 Mins)',
+    note: 'PromptX Hackathon Winner (75 Mins)',
     description:
       'Intuitive academic scheduling platform featuring interactive drag-and-drop weekly timetables, built-in Pomodoro timers, and automated grade calculations.',
     tech: ['Next.js 14', 'React 18', 'TypeScript', 'Tailwind CSS', 'Supabase'],

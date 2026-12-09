@@ -124,7 +124,8 @@ const AchievementCard = ({ item, isFlipped, onClick }) => {
           }}
         >
           <div>
-            <h3 className="text-xl font-serif text-accent mb-2">🏆 {item.title}</h3>
+            <h3 className="text-xl font-serif text-accent mb-2">{item.title}</h3>
+            <div className="w-8 h-[1px] bg-accent/40 mb-3"></div>
             <div className="text-xs font-semibold tracking-widest uppercase mb-4 opacity-50">
               Achievement
             </div>
