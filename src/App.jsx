@@ -70,9 +70,11 @@ function App() {
     mediaQuery.addEventListener('change', handleMotionChange);
     document.addEventListener('click', handleHashLinkClick);
 
-    if (window.location.hash && !prefersReducedMotion()) {
+    if (window.location.hash) {
       const initialId = window.location.hash.slice(1);
-      setTimeout(() => scrollToSection(initialId), 80);
+      if (initialId && document.getElementById(initialId)) {
+        setTimeout(() => scrollToSection(initialId), prefersReducedMotion() ? 0 : 80);
+      }
     }
 
     return () => {
@@ -84,9 +86,15 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen selection:bg-accent/20 selection:text-accent flex flex-col bg-off-white text-deep-dark">
+      <div className="min-h-screen overflow-x-clip selection:bg-accent/20 selection:text-accent flex flex-col bg-off-white text-deep-dark">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-deep-dark focus:text-off-white focus:border focus:border-accent focus:text-xs focus:font-mono focus:uppercase focus:tracking-widest"
+        >
+          Skip to content
+        </a>
         <Navigation />
-        <main className="flex-grow">
+        <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none">
           <Home />
         </main>
       </div>

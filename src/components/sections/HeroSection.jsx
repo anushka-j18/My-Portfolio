@@ -68,7 +68,7 @@ const HeroSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
-              className="text-6xl md:text-8xl lg:text-display leading-[0.85] tracking-tight mb-10 font-serif"
+              className="text-5xl sm:text-6xl md:text-8xl lg:text-display leading-[0.85] tracking-tight mb-10 font-serif"
             >
               CODE.<br/>
               <span className="italic text-accent">CURIOUS.</span><br/>
@@ -101,7 +101,7 @@ const HeroSection = () => {
                 rel="noopener noreferrer"
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.97 }}
-                className="border-b border-deep-dark pb-1 hover:text-accent hover:border-accent transition-colors duration-200 inline-block"
+                className="border-b border-deep-dark pb-1 hover:text-accent hover:border-accent transition-colors duration-200 inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-off-white rounded-sm"
               >
                 [ View Resume ]
               </motion.a>

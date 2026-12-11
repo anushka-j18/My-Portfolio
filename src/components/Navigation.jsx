@@ -78,6 +78,11 @@ const Navigation = () => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') setIsMenuOpen(false);
     };
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) setIsMenuOpen(false);
+    };
+
+    window.addEventListener('resize', handleResize);
 
     if (isMenuOpen) {
       document.body.style.overflow = 'hidden';
@@ -92,6 +97,7 @@ const Navigation = () => {
       document.body.style.overflow = '';
       window.__lenis?.start?.();
       window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
     };
   }, [isMenuOpen]);
 
@@ -130,7 +136,7 @@ const Navigation = () => {
             href="#hero"
             onClick={(e) => handleNavClick(e, 'hero')}
             aria-label="Return to homepage top"
-            className="text-xl font-serif font-semibold tracking-wide hover:text-accent active:scale-[0.98] transition-all duration-200 z-50"
+            className="text-xl font-serif font-semibold tracking-wide hover:text-accent active:scale-[0.98] transition-all duration-200 z-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm"
           >
             ANUSHKA<span className="text-accent">.</span>
           </a>
@@ -145,7 +151,7 @@ const Navigation = () => {
                   href={`#${item.id}`}
                   onClick={(e) => handleNavClick(e, item.id)}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`relative py-2 transition-colors duration-300 hover:text-accent active:scale-[0.97] ${
+                  className={`relative py-2 transition-colors duration-300 hover:text-accent active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm ${
                     isActive ? 'text-accent' : 'text-deep-dark'
                   }`}
                 >
@@ -172,7 +178,7 @@ const Navigation = () => {
             type="button"
             aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isMenuOpen}
-            className={`lg:hidden text-sm font-semibold tracking-widest uppercase z-50 px-2 py-1 transition-colors active:scale-95 ${
+            className={`lg:hidden text-sm font-semibold tracking-widest uppercase z-50 px-2 py-1 transition-colors active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm ${
               isMenuOpen ? 'text-off-white hover:text-accent' : 'text-deep-dark hover:text-accent'
             }`}
             onClick={() => setIsMenuOpen((prev) => !prev)}
@@ -212,7 +218,7 @@ const Navigation = () => {
                     href={`#${item.id}`}
                     onClick={(e) => handleNavClick(e, item.id)}
                     aria-current={isActive ? 'location' : undefined}
-                    className={`transition-colors duration-200 hover:text-accent active:scale-95 ${
+                    className={`transition-colors duration-200 hover:text-accent active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-deep-dark rounded-sm px-2 py-0.5 ${
                       isActive ? 'text-accent border-b border-accent pb-0.5' : 'text-off-white/75'
                     }`}
                   >
