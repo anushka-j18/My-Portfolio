@@ -41,7 +41,9 @@ export const projects = [
       "Scaled supported context capacity from ~500 to 200,000 characters without memory degradation.",
       "Two-stage semantic chunking and embedding retrieval validated with strict Pydantic models.",
       "Selected as a Finalist in the InnovaHack hackathon among nationwide submissions."
-    ]
+    ],
+    github: "https://github.com/anushka-j18/InnovaHack-Round-2---Nucleus",
+    liveLink: "https://nucleus-five-chi.vercel.app/"
   },
   {
     id: "factforge",
@@ -163,7 +165,6 @@ export const projects = [
       "Customizable match rules including sudden death, points-to-win, and set histories.",
       "Zero-latency client-side state management with instant game resets."
     ],
-    github: "https://github.com/anushka-j18/MatchMeter---Badminton-Score-Counter",
     liveLink: "https://v0-badminton-score-counter.vercel.app/"
   }
 ];

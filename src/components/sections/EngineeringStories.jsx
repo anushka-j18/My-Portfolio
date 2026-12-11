@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   AiEvaluationVisual,
@@ -29,6 +29,8 @@ const projects = [
     note: 'VolitionSphere Internship • Solo Project',
     description:
       'Full-stack AI platform automating handwritten answer-sheet evaluation using OCR and LLMs, featuring role-based teacher review workflows and verified scoring.',
+    contribution:
+      'Solo full-stack developer with complete end-to-end ownership across Next.js/React frontend modules, FastAPI REST APIs, MongoDB schema design, OCR-to-LLM evaluation logic, and testing across 100 test papers.',
     tech: ['Next.js', 'React.js', 'FastAPI', 'Python', 'MongoDB', 'OCR', 'LLM APIs'],
     highlights: [
       'Solo full-stack development with end-to-end ownership across frontend, backend APIs, and MongoDB schemas.',
@@ -63,6 +65,8 @@ const projects = [
     ],
     description:
       'Multilingual voice-first AI teammate supporting 10 Indian languages via Gemini Live, engineered with dual-side payment verification, deterministic policy guardrails, and human-in-the-loop escalation.',
+    contribution:
+      'Built core backend and frontend workflows as part of Team PANTHERS for Paytm Build for India Theme 3 — implementing Gemini Live multilingual interactions, dual-side switch/ledger verification, policy enforcement rules, and ops console sync.',
     tech: ['React 19', 'TypeScript', 'Node.js', 'Express', 'WebSockets', 'Gemini Live API', 'Supabase Postgres', 'Playwright'],
     highlights: [
       'Gemini Live Voice & 10-Language Support: Real-time voice and text assistance across 10 Indian languages (English, Hindi/Hinglish, Marathi, Gujarati, Tamil, Telugu, Bengali, Kannada, Malayalam, Punjabi) sharing unified memory.',
@@ -90,6 +94,8 @@ const projects = [
     note: 'InnovaHack Finalist',
     description:
       'High-performance context compression engine that optimizes LLM token efficiency and memory retention through two-stage intelligent semantic chunking.',
+    contribution:
+      'Team Lead for Team Rudra — engineered the two-stage semantic chunking and compression pipeline, modular FastAPI ingestion/auth endpoints, and comprehensive verification checks.',
     tech: ['Python', 'FastAPI', 'LLMs', 'Embeddings', 'Pydantic'],
     highlights: [
       'Scaled supported context capacity from ~500 to 200,000 characters while preserving critical semantic context.',
@@ -105,6 +111,8 @@ const projects = [
       'Balancing embedding lookups with ultra-low latency response requirements.'
     ],
     timeline: { duration: 'Hackathon', period: 'InnovaHack Finalist' },
+    githubLink: 'https://github.com/anushka-j18/InnovaHack-Round-2---Nucleus',
+    liveLink: 'https://nucleus-five-chi.vercel.app/',
     VisualComponent: NucleusVisual,
   },
   {
@@ -119,6 +127,8 @@ const projects = [
     ],
     description:
       'An AI-powered fact verification platform that researches claims across multiple sources, independently verifies information, and generates citation-backed reports with confidence scores.',
+    contribution:
+      'Architected the multi-agent research and claim verification pipeline, designed state-based orchestration with confidence scoring, and integrated FastAPI + PostgreSQL outputs into Next.js.',
     tech: ['Next.js', 'React.js', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'Grok API', 'OCR'],
     highlights: [
       'Multi-agent research and information retrieval.',
@@ -148,6 +158,8 @@ const projects = [
     note: '1st Runner-Up (2nd Prize) • Linpack Hackathon',
     description:
       'Production-grade MERN shopping platform built with atomic inventory management, JWT user authentication, and secure Stripe payment processing.',
+    contribution:
+      'Built the full-stack React + TypeScript storefront, Node.js/Express REST APIs, MongoDB product/order models, and Stripe Checkout payment integration.',
     tech: ['React.js', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB', 'Stripe API'],
     highlights: [
       'Complete end-to-end MERN architecture managing product catalog, inventory state, and order lifecycles.',
@@ -175,6 +187,8 @@ const projects = [
     note: 'PromptX Hackathon Winner (75 Mins)',
     description:
       'Intuitive academic scheduling platform featuring interactive drag-and-drop weekly timetables, built-in Pomodoro timers, and automated grade calculations.',
+    contribution:
+      'Solely designed, built, and deployed the full Next.js/TypeScript web application with drag-and-drop timetable scheduling, Pomodoro timer, and Supabase persistence within 75 minutes.',
     tech: ['Next.js 14', 'React 18', 'TypeScript', 'Tailwind CSS', 'Supabase'],
     highlights: [
       'Designed, built, and deployed end-to-end within a strict 75-minute hackathon challenge.',
@@ -202,6 +216,8 @@ const projects = [
     note: 'Role: Frontend Developer • 92% Accuracy',
     description:
       'Heritage exploration platform combining YOLOv8 computer vision for instant monument recognition with interactive 3D visualizations and AI itinerary guides.',
+    contribution:
+      'Frontend Developer — engineered interactive Three.js / React Three Fiber 3D monument meshes, integrated Google Maps routing, and built the conversational AI itinerary interface.',
     tech: ['React.js', 'Three.js', 'Python', 'YOLOv8', 'Google Maps API', 'OpenAI API'],
     highlights: [
       'Engineered interactive 3D monument visualizations using React Three Fiber and Three.js.',
@@ -227,6 +243,8 @@ const projects = [
     note: 'Computer Vision & ONNX Optimization',
     description:
       'Radiological computer vision pipeline utilizing YOLOv7 and optimized ONNX runtime for rapid, high-precision orthopedic radiographic analysis.',
+    contribution:
+      'Developed the Python + YOLOv7 object detection pipeline, standardized medical scan normalization with OpenCV, and exported optimized ONNX models for inference benchmarking.',
     tech: ['Python', 'YOLOv7', 'ONNX Runtime', 'OpenCV'],
     highlights: [
       'YOLOv7 object detection pipeline trained for localized radiographic fracture detection.',
@@ -252,6 +270,8 @@ const projects = [
     note: 'Side Project • MatchMeter',
     description:
       'Clean, responsive scorekeeping application built for effortless match tracking, customizable points-to-win rules, and instant game resets.',
+    contribution:
+      'Designed and built the responsive React & Tailwind CSS match-tracking application with instant game state resets, rule customization, and Vercel deployment.',
     tech: ['React', 'Tailwind CSS', 'Vercel'],
     highlights: [
       'Touch-friendly interface optimized for rapid courtside mobile score entry.',
@@ -267,7 +287,6 @@ const projects = [
       'Managing application state cleanly for match history and game resets.'
     ],
     timeline: { duration: '1 Day', period: 'Side Project' },
-    githubLink: 'https://github.com/anushka-j18/MatchMeter---Badminton-Score-Counter',
     liveLink: 'https://v0-badminton-score-counter.vercel.app/',
     VisualComponent: BadmintonVisual,
   }
@@ -306,20 +325,288 @@ const FinalReportAction = ({ url }) => {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-xs font-semibold tracking-widest uppercase border-b border-accent pb-0.5 text-accent hover:opacity-80 transition-opacity"
+      onClick={(e) => e.stopPropagation()}
+      className="text-xs font-semibold tracking-widest uppercase border-b border-accent pb-0.5 text-accent hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       View Final Project Report ↗
     </a>
   );
 };
 
+const ProjectDetailModal = ({ project, onClose, onSelectProject, allProjects }) => {
+  const currentIndex = project ? allProjects.findIndex((p) => p.id === project.id) : -1;
+  const prevProject = currentIndex > 0 ? allProjects[currentIndex - 1] : null;
+  const nextProject =
+    currentIndex >= 0 && currentIndex < allProjects.length - 1 ? allProjects[currentIndex + 1] : null;
+
+  useEffect(() => {
+    if (!project) return undefined;
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft' && prevProject) onSelectProject(prevProject);
+      if (e.key === 'ArrowRight' && nextProject) onSelectProject(nextProject);
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.__lenis?.stop?.();
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = '';
+      window.__lenis?.start?.();
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [project, prevProject, nextProject, onClose, onSelectProject]);
+
+  return (
+    <AnimatePresence>
+      {project && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-modal-title"
+        >
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="absolute inset-0 bg-deep-dark/80 backdrop-blur-sm cursor-pointer"
+          />
+
+          {/* Editorial Case Study Dialog */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.97, y: 16 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10 bg-off-white text-deep-dark w-full max-w-4xl border border-deep-dark/20 shadow-2xl overflow-y-auto max-h-[90vh] p-6 md:p-10"
+          >
+            {/* Top Navigation Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-deep-dark/10 pb-4 mb-6">
+              <button
+                type="button"
+                onClick={onClose}
+                className="text-xs font-mono uppercase tracking-widest text-deep-dark/70 hover:text-accent transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                ← Back to Projects
+              </button>
+
+              <div className="flex items-center gap-4">
+                <span className="text-xs font-mono uppercase tracking-widest text-deep-dark/40">
+                  Issue No. {project.id}
+                </span>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close project details"
+                  className="text-xs font-mono uppercase tracking-widest text-deep-dark/70 hover:text-accent transition-colors cursor-pointer px-2 py-1 border border-deep-dark/15 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  Close ✕
+                </button>
+              </div>
+            </div>
+
+            {/* Header Info */}
+            <div className="mb-6">
+              <div className="flex flex-wrap items-center gap-3 mb-3">
+                {project.note && (
+                  <span className="text-[11px] font-mono tracking-wider uppercase text-accent font-semibold px-2.5 py-0.5 bg-accent/10 rounded border border-accent/30">
+                    {project.note}
+                  </span>
+                )}
+                {project.timeline && (
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-deep-dark/55">
+                    {project.timeline.duration} · {project.timeline.period}
+                  </span>
+                )}
+              </div>
+
+              <h3 id="project-modal-title" className="text-3xl md:text-5xl font-serif leading-tight mb-1">
+                {project.title}
+              </h3>
+              <p className="text-xs md:text-sm font-medium text-deep-dark/60 uppercase tracking-wider">
+                {project.subtitle}
+              </p>
+
+              {project.metaTags && (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-deep-dark/70 mt-3">
+                  {project.metaTags.map((tag, idx) => (
+                    <React.Fragment key={tag}>
+                      {idx > 0 && <span className="text-accent/50">•</span>}
+                      <span>{tag}</span>
+                    </React.Fragment>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Interactive Visual Preview */}
+            <div className="w-full aspect-[16/9] max-h-[380px] mb-8 border border-deep-dark/15 overflow-hidden relative bg-soft-gray">
+              <project.VisualComponent />
+            </div>
+
+            {/* Description & Contribution */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+              <div>
+                <h4 className="text-[10px] font-mono uppercase tracking-widest text-deep-dark/50 mb-2 font-semibold">
+                  Project Overview
+                </h4>
+                <p className="font-serif text-base md:text-lg text-deep-dark/85 leading-relaxed">
+                  {project.description}
+                </p>
+              </div>
+
+              {project.contribution && (
+                <div className="border-l-2 border-accent pl-4 bg-accent/[0.03] py-2 pr-3">
+                  <h4 className="text-[10px] font-mono uppercase tracking-widest text-accent mb-2 font-semibold">
+                    My Contribution
+                  </h4>
+                  <p className="font-serif text-sm md:text-base text-deep-dark/85 leading-relaxed">
+                    {project.contribution}
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Highlights, Additional Features & Challenges */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-deep-dark/10 pt-6 mb-8">
+              <div>
+                <h4 className="text-[10px] font-mono uppercase tracking-widest text-deep-dark/50 mb-3 font-semibold">
+                  Key Features & Technical Highlights
+                </h4>
+                <ul className="space-y-2 text-sm font-serif text-deep-dark/85">
+                  {project.highlights.map((h, i) => (
+                    <li key={i} className="flex items-start gap-2 leading-snug">
+                      <span className="text-accent font-bold text-xs mt-0.5 shrink-0">✦</span>
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                  {project.extendedFeatures?.map((f, i) => (
+                    <li key={`ext-${i}`} className="flex items-start gap-2 leading-snug text-deep-dark/75">
+                      <span className="text-accent/60 font-bold text-xs mt-0.5 shrink-0">✦</span>
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="space-y-6">
+                <div>
+                  <h4 className="text-[10px] font-mono uppercase tracking-widest text-deep-dark/50 mb-2.5 font-semibold">
+                    Technology Stack
+                  </h4>
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="text-xs font-mono bg-deep-dark/5 text-deep-dark/85 px-2.5 py-1 rounded border border-deep-dark/10"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {project.challenges && (
+                  <div>
+                    <h4 className="text-[10px] font-mono uppercase tracking-widest text-deep-dark/50 mb-2 font-semibold">
+                      Engineering Challenges
+                    </h4>
+                    <ul className="list-disc list-outside ml-4 text-sm font-serif text-deep-dark/80 space-y-1.5">
+                      {project.challenges.map((c, i) => (
+                        <li key={i}>{c}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* External Links & Sequential Switcher */}
+            <div className="border-t border-deep-dark/10 pt-5 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-5">
+                {project.finalReportUrl && <FinalReportAction url={project.finalReportUrl} />}
+                {project.githubLink && (
+                  <a
+                    href={project.githubLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-semibold tracking-widest uppercase border-b border-deep-dark pb-0.5 hover:text-accent hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    View GitHub ↗
+                  </a>
+                )}
+                {project.liveLink && (
+                  <a
+                    href={project.liveLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-semibold tracking-widest uppercase border-b border-accent pb-0.5 text-accent hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    Live Demo ↗
+                  </a>
+                )}
+                {project.experienceLink && (
+                  <a
+                    href={project.experienceLink}
+                    onClick={onClose}
+                    className="text-xs font-semibold tracking-widest uppercase border-b border-accent pb-0.5 text-accent hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    Experience Section →
+                  </a>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4 text-xs font-mono uppercase tracking-wider">
+                {prevProject && (
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(prevProject)}
+                    className="text-deep-dark/70 hover:text-accent transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    ← Prev ({prevProject.id})
+                  </button>
+                )}
+                {nextProject && (
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(nextProject)}
+                    className="text-deep-dark/70 hover:text-accent transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    Next ({nextProject.id}) →
+                  </button>
+                )}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+};
+
 const EngineeringStories = () => {
   const [selectedFilter, setSelectedFilter] = useState('All');
   const [expandedProjects, setExpandedProjects] = useState({});
+  const [activeModalProject, setActiveModalProject] = useState(null);
 
   const toggleDetails = (id) => {
     setExpandedProjects((prev) => ({ ...prev, [id]: !prev[id] }));
   };
+
+  const closeModal = useCallback(() => setActiveModalProject(null), []);
+
+  const categoryCounts = FILTER_CATEGORIES.reduce((acc, cat) => {
+    acc[cat] =
+      cat === 'All'
+        ? projects.length
+        : projects.filter((p) => p.filterCategories.includes(cat)).length;
+    return acc;
+  }, {});
 
   const filteredProjects = projects.filter((project) => {
     if (selectedFilter === 'All') return true;
@@ -342,211 +629,290 @@ const EngineeringStories = () => {
         </div>
 
         {/* Editorial Category Filter Tabs */}
-        <div className="mb-20 flex flex-wrap items-center gap-6 md:gap-10 border-b border-deep-dark/10 pb-6 text-xs font-semibold tracking-widest uppercase">
-          <span className="text-deep-dark/40">Category /</span>
-          {FILTER_CATEGORIES.map((cat) => {
-            const isActive = selectedFilter === cat;
-            return (
-              <button
-                key={cat}
-                onClick={() => setSelectedFilter(cat)}
-                className={`relative py-1 transition-colors cursor-pointer ${
-                  isActive ? 'text-accent font-bold' : 'text-deep-dark/60 hover:text-deep-dark'
-                }`}
-              >
-                <span>{cat}</span>
-                {isActive && (
-                  <motion.div
-                    layoutId="filterIndicator"
-                    className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-accent"
-                    transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                  />
-                )}
-              </button>
-            );
-          })}
+        <div
+          role="tablist"
+          aria-label="Filter projects by category"
+          className="mb-20 flex flex-wrap items-center justify-between gap-4 border-b border-deep-dark/10 pb-6 text-xs font-semibold tracking-widest uppercase"
+        >
+          <div className="flex flex-wrap items-center gap-5 md:gap-8">
+            <span className="text-deep-dark/40">Category /</span>
+            {FILTER_CATEGORIES.map((cat) => {
+              const isActive = selectedFilter === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setSelectedFilter(cat)}
+                  className={`relative py-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                    isActive ? 'text-accent font-bold' : 'text-deep-dark/60 hover:text-deep-dark'
+                  }`}
+                >
+                  <span>
+                    {cat}{' '}
+                    <span className="text-[10px] font-mono opacity-60">({categoryCounts[cat]})</span>
+                  </span>
+                  {isActive && (
+                    <motion.div
+                      layoutId="filterIndicator"
+                      className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-accent"
+                      transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {selectedFilter !== 'All' && (
+            <button
+              type="button"
+              onClick={() => setSelectedFilter('All')}
+              className="text-[11px] font-mono text-accent border-b border-accent/40 hover:border-accent pb-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              Show All Projects ({projects.length})
+            </button>
+          )}
         </div>
 
         {/* Stories List */}
-        <div className="flex flex-col gap-24">
-          {filteredProjects.map((project, index) => {
-            const Visual = project.VisualComponent;
-            const isExpanded = !!expandedProjects[project.id];
+        <motion.div layout className="flex flex-col gap-24">
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, index) => {
+              const Visual = project.VisualComponent;
+              const isExpanded = !!expandedProjects[project.id];
 
-            return (
-              <div 
-                key={project.id} 
-                className={`flex flex-col gap-10 ${index % 2 !== 0 ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center`}
-              >
-                
-                {/* Visual / Architecture Diagram */}
-                <div className="w-full lg:w-1/2 aspect-[4/3] bg-soft-gray relative group overflow-hidden border border-deep-dark/10">
-                  <Visual />
-                  <div className="absolute top-4 left-4 text-xs font-semibold tracking-widest uppercase text-white/90 z-20 bg-deep-dark/70 px-2.5 py-1 rounded backdrop-blur-sm">
-                    Fig. {project.id}
-                  </div>
-                </div>
-
-                {/* Story Content */}
-                <div className="w-full lg:w-1/2 flex flex-col justify-center xl:px-8">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span className="text-accent font-serif text-2xl italic">No. {project.id}</span>
-                    {project.note && (
-                      <span className="text-[11px] font-mono tracking-wider uppercase text-accent font-semibold px-2.5 py-0.5 bg-accent/10 rounded border border-accent/30">
-                        {project.note}
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="text-3xl md:text-4xl font-serif mb-1 leading-tight">{project.title}</h3>
-                  <h4 className="text-xs md:text-sm font-medium text-deep-dark/60 mb-3 uppercase tracking-wider">{project.subtitle}</h4>
-
-                  {project.metaTags && (
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-deep-dark/70 mb-4">
-                      {project.metaTags.map((tag, idx) => (
-                        <React.Fragment key={tag}>
-                          {idx > 0 && <span className="text-accent/50">•</span>}
-                          <span>{tag}</span>
-                        </React.Fragment>
-                      ))}
+              return (
+                <motion.article
+                  layout
+                  key={project.id}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className={`group/card flex flex-col gap-10 ${index % 2 !== 0 ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center`}
+                >
+                  
+                  {/* Visual / Architecture Diagram — Interactive Trigger */}
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Open full case study for ${project.title}`}
+                    onClick={() => setActiveModalProject(project)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActiveModalProject(project);
+                      }
+                    }}
+                    className="w-full lg:w-1/2 aspect-[4/3] bg-soft-gray relative group overflow-hidden border border-deep-dark/10 hover:border-accent/50 transition-colors duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                  >
+                    <Visual />
+                    <div className="absolute top-4 left-4 text-xs font-semibold tracking-widest uppercase text-white/90 z-20 bg-deep-dark/75 group-hover/card:bg-accent transition-colors duration-300 px-2.5 py-1 rounded backdrop-blur-sm">
+                      Fig. {project.id}
                     </div>
-                  )}
+                  </div>
 
-                  {/* Crisp 2-line description */}
-                  <p className="text-base text-deep-dark/80 leading-relaxed mb-5 font-serif">
-                    {project.description}
-                  </p>
-
-                  {/* Compact Tech Badges */}
-                  <div className="mb-5">
-                    <div className="text-[10px] font-mono uppercase tracking-widest text-deep-dark/50 mb-2 font-semibold">
-                      Tech Stack
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.tech.map((t) => (
-                        <span 
-                          key={t} 
-                          className="text-xs font-mono bg-deep-dark/5 text-deep-dark/80 px-2 py-0.5 rounded border border-deep-dark/10"
-                        >
-                          {t}
+                  {/* Story Content */}
+                  <div className="w-full lg:w-1/2 flex flex-col justify-center xl:px-8">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                      <span className="text-accent font-serif text-2xl italic">No. {project.id}</span>
+                      {project.note && (
+                        <span className="text-[11px] font-mono tracking-wider uppercase text-accent font-semibold px-2.5 py-0.5 bg-accent/10 rounded border border-accent/30">
+                          {project.note}
                         </span>
-                      ))}
+                      )}
                     </div>
-                  </div>
 
-                  {/* Top 3 Key Highlights */}
-                  <div className="mb-6">
-                    <div className="text-[10px] font-mono uppercase tracking-widest text-deep-dark/50 mb-2 font-semibold">
-                      Key Technical Highlights
-                    </div>
-                    <ul className="space-y-2 text-sm text-deep-dark/85 font-serif">
-                      {project.highlights.map((h, i) => (
-                        <li key={i} className="flex items-start gap-2 leading-snug">
-                          <span className="text-accent font-bold text-xs mt-0.5 shrink-0">✦</span>
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Expandable Details Drawer */}
-                  <AnimatePresence>
-                    {isExpanded && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="overflow-hidden border-t border-deep-dark/10 pt-4 mb-6 space-y-4"
-                      >
-                        {project.extendedFeatures && (
-                          <div>
-                            <h5 className="text-[10px] font-mono uppercase tracking-widest text-deep-dark/50 mb-1.5 font-semibold">
-                              Additional Features
-                            </h5>
-                            <ul className="list-disc list-outside ml-4 text-xs font-serif text-deep-dark/80 space-y-1">
-                              {project.extendedFeatures.map((f, i) => (
-                                <li key={i}>{f}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-
-                        {project.challenges && (
-                          <div>
-                            <h5 className="text-[10px] font-mono uppercase tracking-widest text-deep-dark/50 mb-1.5 font-semibold">
-                              Engineering Challenges Tackled
-                            </h5>
-                            <ul className="list-disc list-outside ml-4 text-xs font-serif text-deep-dark/80 space-y-1">
-                              {project.challenges.map((c, i) => (
-                                <li key={i}>{c}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-
-                        {project.timeline && (
-                          <div className="text-xs font-mono text-deep-dark/60 pt-2 border-t border-deep-dark/5 flex flex-wrap gap-4">
-                            <span><strong className="text-deep-dark/80">Duration:</strong> {project.timeline.duration}</span>
-                            <span><strong className="text-deep-dark/80">Timeline:</strong> {project.timeline.period}</span>
-                          </div>
-                        )}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-
-                  {/* Action Bar */}
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-deep-dark/10">
                     <button
-                      onClick={() => toggleDetails(project.id)}
-                      className="text-xs font-semibold tracking-widest uppercase border-b border-deep-dark/40 pb-0.5 text-deep-dark/80 hover:text-accent hover:border-accent transition-colors flex items-center gap-1.5 cursor-pointer"
+                      type="button"
+                      onClick={() => setActiveModalProject(project)}
+                      className="text-left group/title cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm self-start"
                     >
-                      <span>{isExpanded ? 'Hide Details' : 'View Details'}</span>
-                      <span>{isExpanded ? '▴' : '▾'}</span>
+                      <h3 className="text-3xl md:text-4xl font-serif mb-1 leading-tight group-hover/title:text-accent transition-colors duration-200">
+                        {project.title}
+                      </h3>
                     </button>
+                    <h4 className="text-xs md:text-sm font-medium text-deep-dark/60 mb-3 uppercase tracking-wider">{project.subtitle}</h4>
 
-                    <div className="flex flex-wrap items-center gap-5">
-                      {project.finalReportUrl && (
-                        <FinalReportAction url={project.finalReportUrl} />
-                      )}
-                      {project.githubLink && (
-                        <a 
-                          href={project.githubLink} 
-                          target="_blank" 
-                          rel="noopener noreferrer" 
-                          className="text-xs font-semibold tracking-widest uppercase border-b border-deep-dark pb-0.5 hover:text-accent hover:border-accent transition-colors"
+                    {project.metaTags && (
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-deep-dark/70 mb-4">
+                        {project.metaTags.map((tag, idx) => (
+                          <React.Fragment key={tag}>
+                            {idx > 0 && <span className="text-accent/50">•</span>}
+                            <span>{tag}</span>
+                          </React.Fragment>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Crisp description */}
+                    <p className="text-base text-deep-dark/80 leading-relaxed mb-4 font-serif">
+                      {project.description}
+                    </p>
+
+                    {/* Subtle Hover/Focus Contribution Reveal (also accessible inline on touch) */}
+                    {project.contribution && (
+                      <div className="mb-5 pl-3 border-l border-deep-dark/15 group-hover/card:border-accent transition-colors duration-300 text-xs font-serif text-deep-dark/70 leading-relaxed">
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-accent font-semibold mr-1.5">
+                          Contribution:
+                        </span>
+                        {project.contribution}
+                      </div>
+                    )}
+
+                    {/* Compact Tech Badges */}
+                    <div className="mb-5">
+                      <div className="text-[10px] font-mono uppercase tracking-widest text-deep-dark/50 mb-2 font-semibold">
+                        Tech Stack
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.tech.map((t) => (
+                          <span 
+                            key={t} 
+                            className="text-xs font-mono bg-deep-dark/5 text-deep-dark/80 px-2 py-0.5 rounded border border-deep-dark/10"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Top Key Highlights */}
+                    <div className="mb-6">
+                      <div className="text-[10px] font-mono uppercase tracking-widest text-deep-dark/50 mb-2 font-semibold">
+                        Key Technical Highlights
+                      </div>
+                      <ul className="space-y-2 text-sm text-deep-dark/85 font-serif">
+                        {project.highlights.map((h, i) => (
+                          <li key={i} className="flex items-start gap-2 leading-snug">
+                            <span className="text-accent font-bold text-xs mt-0.5 shrink-0">✦</span>
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Expandable Details Drawer */}
+                    <AnimatePresence>
+                      {isExpanded && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.3 }}
+                          className="overflow-hidden border-t border-deep-dark/10 pt-4 mb-6 space-y-4"
                         >
-                          GitHub ↗
-                        </a>
+                          {project.extendedFeatures && (
+                            <div>
+                              <h5 className="text-[10px] font-mono uppercase tracking-widest text-deep-dark/50 mb-1.5 font-semibold">
+                                Additional Features
+                              </h5>
+                              <ul className="list-disc list-outside ml-4 text-xs font-serif text-deep-dark/80 space-y-1">
+                                {project.extendedFeatures.map((f, i) => (
+                                  <li key={i}>{f}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+
+                          {project.challenges && (
+                            <div>
+                              <h5 className="text-[10px] font-mono uppercase tracking-widest text-deep-dark/50 mb-1.5 font-semibold">
+                                Engineering Challenges Tackled
+                              </h5>
+                              <ul className="list-disc list-outside ml-4 text-xs font-serif text-deep-dark/80 space-y-1">
+                                {project.challenges.map((c, i) => (
+                                  <li key={i}>{c}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+
+                          {project.timeline && (
+                            <div className="text-xs font-mono text-deep-dark/60 pt-2 border-t border-deep-dark/5 flex flex-wrap gap-4">
+                              <span><strong className="text-deep-dark/80">Duration:</strong> {project.timeline.duration}</span>
+                              <span><strong className="text-deep-dark/80">Timeline:</strong> {project.timeline.period}</span>
+                            </div>
+                          )}
+                        </motion.div>
                       )}
-                      {project.liveLink && (
-                        <a 
-                          href={project.liveLink} 
-                          target="_blank" 
-                          rel="noopener noreferrer" 
-                          className="text-xs font-semibold tracking-widest uppercase border-b border-accent pb-0.5 text-accent hover:opacity-80 transition-opacity"
+                    </AnimatePresence>
+
+                    {/* Action Bar */}
+                    <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-deep-dark/10">
+                      <div className="flex items-center gap-4">
+                        <button
+                          type="button"
+                          onClick={() => setActiveModalProject(project)}
+                          className="text-xs font-semibold tracking-widest uppercase border-b border-accent pb-0.5 text-accent hover:opacity-80 transition-opacity flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                         >
-                          Live Demo ↗
-                        </a>
-                      )}
-                      {project.experienceLink && (
-                        <a 
-                          href={project.experienceLink} 
-                          className="text-xs font-semibold tracking-widest uppercase border-b border-accent pb-0.5 text-accent hover:opacity-80 transition-opacity"
+                          <span>Case Study</span>
+                          <span>→</span>
+                        </button>
+                        <button
+                          type="button"
+                          aria-expanded={isExpanded}
+                          onClick={() => toggleDetails(project.id)}
+                          className="text-xs font-semibold tracking-widest uppercase border-b border-deep-dark/40 pb-0.5 text-deep-dark/70 hover:text-accent hover:border-accent transition-colors flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                         >
-                          Experience →
-                        </a>
-                      )}
+                          <span>{isExpanded ? 'Hide Specs' : 'Quick Specs'}</span>
+                          <span>{isExpanded ? '▴' : '▾'}</span>
+                        </button>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-5">
+                        {project.finalReportUrl && (
+                          <FinalReportAction url={project.finalReportUrl} />
+                        )}
+                        {project.githubLink && (
+                          <a 
+                            href={project.githubLink} 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            className="text-xs font-semibold tracking-widest uppercase border-b border-deep-dark pb-0.5 hover:text-accent hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          >
+                            GitHub ↗
+                          </a>
+                        )}
+                        {project.liveLink && (
+                          <a 
+                            href={project.liveLink} 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            className="text-xs font-semibold tracking-widest uppercase border-b border-accent pb-0.5 text-accent hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          >
+                            Live Demo ↗
+                          </a>
+                        )}
+                        {project.experienceLink && (
+                          <a 
+                            href={project.experienceLink} 
+                            className="text-xs font-semibold tracking-widest uppercase border-b border-accent pb-0.5 text-accent hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          >
+                            Experience →
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-              </div>
-            );
-          })}
-        </div>
+                </motion.article>
+              );
+            })}
+          </AnimatePresence>
+        </motion.div>
 
       </div>
+
+      {/* Full Case Study Modal */}
+      <ProjectDetailModal
+        project={activeModalProject}
+        onClose={closeModal}
+        onSelectProject={setActiveModalProject}
+        allProjects={filteredProjects}
+      />
     </section>
   );
 };

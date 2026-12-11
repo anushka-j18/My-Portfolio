@@ -229,8 +229,14 @@ const ScreenshotGalleryVisual = ({
   const [activeIndex, setActiveIndex] = useState(0);
   const current = screens[activeIndex];
 
-  const prev = () => setActiveIndex((i) => (i - 1 + screens.length) % screens.length);
-  const next = () => setActiveIndex((i) => (i + 1) % screens.length);
+  const prev = (e) => {
+    e.stopPropagation();
+    setActiveIndex((i) => (i - 1 + screens.length) % screens.length);
+  };
+  const next = (e) => {
+    e.stopPropagation();
+    setActiveIndex((i) => (i + 1) % screens.length);
+  };
 
   return (
     <div className={`w-full h-full min-h-[280px] p-4 md:p-5 flex flex-col justify-between text-off-white relative overflow-hidden select-none rounded-sm ${containerClassName}`}>
@@ -266,7 +272,7 @@ const ScreenshotGalleryVisual = ({
             type="button"
             onClick={prev}
             aria-label="Previous screenshot"
-            className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-deep-dark/75 hover:bg-accent text-white text-xs flex items-center justify-center backdrop-blur-sm border border-white/15 transition-colors cursor-pointer"
+            className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-deep-dark/75 hover:bg-accent text-white text-xs flex items-center justify-center backdrop-blur-sm border border-white/15 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             ‹
           </button>
@@ -274,7 +280,7 @@ const ScreenshotGalleryVisual = ({
             type="button"
             onClick={next}
             aria-label="Next screenshot"
-            className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-deep-dark/75 hover:bg-accent text-white text-xs flex items-center justify-center backdrop-blur-sm border border-white/15 transition-colors cursor-pointer"
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-deep-dark/75 hover:bg-accent text-white text-xs flex items-center justify-center backdrop-blur-sm border border-white/15 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             ›
           </button>
@@ -296,8 +302,11 @@ const ScreenshotGalleryVisual = ({
               <button
                 key={screen.id}
                 type="button"
-                onClick={() => setActiveIndex(idx)}
-                className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded border transition-colors cursor-pointer ${
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setActiveIndex(idx);
+                }}
+                className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   isActive
                     ? activeTabClassName
                     : 'bg-white/5 text-white/60 border-white/10 hover:text-white hover:border-white/25'
