@@ -43,7 +43,7 @@ const Contact = () => {
             href="https://www.linkedin.com/in/anushka-joshi-b0209028a/" 
             target="_blank" 
             rel="noopener noreferrer" 
-            className="hover:text-accent transition-colors"
+            className="hover:text-accent active:scale-95 transition-all duration-200 inline-block"
           >
             LinkedIn
           </a>
@@ -51,7 +51,7 @@ const Contact = () => {
             href="https://github.com/anushka-j18" 
             target="_blank" 
             rel="noopener noreferrer" 
-            className="hover:text-accent transition-colors"
+            className="hover:text-accent active:scale-95 transition-all duration-200 inline-block"
           >
             GitHub
           </a>
@@ -59,7 +59,7 @@ const Contact = () => {
             href="/Anushka_Joshi_Resume.pdf" 
             target="_blank" 
             rel="noopener noreferrer" 
-            className="hover:text-accent transition-colors"
+            className="hover:text-accent active:scale-95 transition-all duration-200 inline-block"
           >
             View Resume
           </a>

@@ -1,6 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
+const BARCODE_BARS = [2, 4, 1, 3, 2, 5, 1, 3, 2, 4, 2, 3];
+
 const HeroSection = () => {
   return (
     <section id="hero" className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-off-white px-6 md:px-12 py-20">
@@ -17,9 +19,9 @@ const HeroSection = () => {
         
         {/* Editorial Sidebar */}
         <motion.div 
-          initial={{ opacity: 0, x: -30 }}
+          initial={{ opacity: 0, x: -24 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
+          transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="hidden xl:flex flex-col justify-between w-64 shrink-0 border-r border-deep-dark/10 pr-6 py-8"
         >
           <div>
@@ -45,18 +47,18 @@ const HeroSection = () => {
           {/* Main Typography */}
           <div className="w-full lg:w-1/2 flex flex-col justify-center">
             <motion.div 
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.4 }}
+              transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="text-xs font-semibold tracking-widest-lg uppercase text-deep-dark/60 mb-6"
             >
               Issue 01 — 2026
             </motion.div>
             
             <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.5 }}
+              transition={{ duration: 0.7, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
               className="text-xl md:text-2xl font-serif mb-8 text-deep-dark"
             >
               ANUSHKA JOSHI
@@ -65,7 +67,7 @@ const HeroSection = () => {
             <motion.h1 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.6 }}
+              transition={{ duration: 0.8, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
               className="text-6xl md:text-8xl lg:text-display leading-[0.85] tracking-tight mb-10 font-serif"
             >
               CODE.<br/>
@@ -74,9 +76,9 @@ const HeroSection = () => {
             </motion.h1>
 
             <motion.div 
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.7 }}
+              transition={{ duration: 0.75, delay: 0.44, ease: [0.16, 1, 0.3, 1] }}
               className="mb-8"
             >
               <p className="text-xl md:text-2xl font-serif text-deep-dark mb-2 font-medium">
@@ -88,25 +90,27 @@ const HeroSection = () => {
             </motion.div>
 
             <motion.div 
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.9 }}
+              transition={{ duration: 0.7, delay: 0.52, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-wrap gap-6 text-sm font-semibold tracking-widest uppercase"
             >
-              <a 
+              <motion.a 
                 href="/Anushka_Joshi_Resume.pdf" 
                 target="_blank" 
-                rel="noopener noreferrer" 
-                className="border-b border-deep-dark pb-1 hover:text-accent hover:border-accent transition-colors"
+                rel="noopener noreferrer"
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.97 }}
+                className="border-b border-deep-dark pb-1 hover:text-accent hover:border-accent transition-colors duration-200 inline-block"
               >
                 [ View Resume ]
-              </a>
+              </motion.a>
             </motion.div>
 
             <motion.div 
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 1.0 }}
+              transition={{ duration: 0.75, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className="mt-12 pt-6 border-t border-deep-dark/10 grid grid-cols-3 gap-4 sm:gap-8 max-w-md"
             >
               <div>
@@ -126,9 +130,9 @@ const HeroSection = () => {
 
           {/* Cover Artwork (Vogue style) */}
           <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.5, ease: "easeOut", delay: 0.5 }}
+            transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1], delay: 0.35 }}
             className="w-full lg:w-1/2 aspect-[3/4] relative overflow-hidden group bg-deep-dark/5"
           >
             {/* Portrait Image */}
@@ -141,11 +145,11 @@ const HeroSection = () => {
             {/* Outline border to mimic magazine edge */}
             <div className="absolute inset-4 border border-deep-dark/10 pointer-events-none z-10"></div>
             
-            {/* Magazine Barcode / Details placeholder */}
+            {/* Magazine Barcode / Details */}
             <div className="absolute bottom-6 right-6 flex flex-col items-end gap-1 opacity-50 z-20">
               <div className="w-16 h-8 bg-off-white/80 flex gap-0.5 p-1">
-                {[...Array(12)].map((_, i) => (
-                  <div key={i} className="h-full bg-deep-dark" style={{width: `${Math.random() * 4 + 1}px`, marginLeft: `${Math.random() * 2}px`}}></div>
+                {BARCODE_BARS.map((width, i) => (
+                  <div key={i} className="h-full bg-deep-dark" style={{ width: `${width}px`, marginLeft: '1px' }}></div>
                 ))}
               </div>
               <span className="text-[8px] font-sans text-deep-dark bg-off-white/80 px-1">9 780201 379624</span>

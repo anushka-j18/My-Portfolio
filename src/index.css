@@ -47,3 +47,10 @@ html.lenis, html.lenis body {
 ::selection {
   @apply bg-accent/20 text-accent;
 }
+
+/* Accessibility: respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
