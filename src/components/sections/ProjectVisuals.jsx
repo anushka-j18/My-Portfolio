@@ -596,3 +596,143 @@ export const BadmintonVisual = () => (
     </div>
   </div>
 );
+
+// Dedicated Interactive Gallery for Stage 2 Modal Case Studies
+const ModalScreenshotGallery = ({ screens, projectTitle }) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const shouldReduceMotion = useReducedMotion();
+
+  const safeIndex = activeIndex < screens.length ? activeIndex : 0;
+  const current = screens[safeIndex];
+  const hasMultiple = screens.length > 1;
+
+  const goToIndex = (targetIdx) => {
+    if (targetIdx === safeIndex) return;
+    setDirection(targetIdx > safeIndex ? 1 : -1);
+    setActiveIndex(targetIdx);
+  };
+
+  const handlePrev = () => {
+    setDirection(-1);
+    setActiveIndex((i) => (i - 1 + screens.length) % screens.length);
+  };
+
+  const handleNext = () => {
+    setDirection(1);
+    setActiveIndex((i) => (i + 1) % screens.length);
+  };
+
+  const handleDragEnd = (_, info) => {
+    if (!hasMultiple || shouldReduceMotion) return;
+    if (info.offset.x < -45) {
+      handleNext();
+    } else if (info.offset.x > 45) {
+      handlePrev();
+    }
+  };
+
+  return (
+    <div className="w-full bg-[#111111] text-off-white border border-deep-dark/20 rounded-sm overflow-hidden">
+      {/* Main Image Stage */}
+      <div className="relative w-full aspect-[16/9] max-h-[440px] bg-[#141414] overflow-hidden flex items-center justify-center">
+        <AnimatePresence mode="wait" custom={direction}>
+          <motion.img
+            key={current.id}
+            src={current.src}
+            alt={`${projectTitle} — ${current.caption}`}
+            custom={direction}
+            initial={
+              shouldReduceMotion
+                ? { opacity: 1 }
+                : { opacity: 0.25, x: direction > 0 ? 24 : -24 }
+            }
+            animate={{ opacity: 1, x: 0 }}
+            exit={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0.25, x: direction > 0 ? -24 : 24 }
+            }
+            transition={{ duration: shouldReduceMotion ? 0 : 0.24, ease: [0.16, 1, 0.3, 1] }}
+            drag={hasMultiple && !shouldReduceMotion ? 'x' : false}
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.18}
+            onDragEnd={handleDragEnd}
+            className={`w-full h-full object-contain select-none ${
+              hasMultiple && !shouldReduceMotion ? 'cursor-grab active:cursor-grabbing' : ''
+            }`}
+          />
+        </AnimatePresence>
+
+        {hasMultiple && (
+          <>
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous screenshot"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-deep-dark/85 hover:bg-accent text-off-white flex items-center justify-center border border-white/20 backdrop-blur-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next screenshot"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-deep-dark/85 hover:bg-accent text-off-white flex items-center justify-center border border-white/20 backdrop-blur-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              ›
+            </button>
+          </>
+        )}
+      </div>
+
+      {/* Caption & Indicator Strip */}
+      <div className="px-4 py-3 border-t border-white/10 bg-deep-dark flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          {hasMultiple && (
+            <span className="text-[10px] font-mono uppercase tracking-widest text-accent font-semibold shrink-0">
+              {safeIndex + 1} / {screens.length}
+            </span>
+          )}
+          <span className="text-xs font-serif text-off-white/90 truncate">
+            {current.caption}
+          </span>
+        </div>
+
+        {hasMultiple && (
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-1.5" role="group" aria-label="Screenshot selector">
+              {screens.map((screen, idx) => {
+                const isActive = idx === safeIndex;
+                return (
+                  <button
+                    key={screen.id}
+                    type="button"
+                    aria-label={`View ${screen.label} screenshot`}
+                    aria-pressed={isActive}
+                    onClick={() => goToIndex(idx)}
+                    className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-sm border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                      isActive
+                        ? 'bg-accent text-off-white border-accent'
+                        : 'bg-white/5 text-white/65 border-white/10 hover:text-white hover:border-white/30'
+                    }`}
+                  >
+                    {screen.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export const XurvaModalGallery = () => (
+  <ModalScreenshotGallery screens={XURVA_SCREENS} projectTitle="XURVA" />
+);
+
+export const StudyPlannerModalGallery = () => (
+  <ModalScreenshotGallery screens={STUDY_PLANNER_SCREENS} projectTitle="Study Planner" />
+);
