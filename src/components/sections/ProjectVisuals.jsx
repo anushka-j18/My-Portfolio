@@ -1,5 +1,83 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+
+const ScreenshotImage = ({
+  src,
+  alt,
+  caption,
+  className = '',
+  lazy = true,
+  initial,
+  animate,
+  exit,
+  transition,
+  drag,
+  dragConstraints,
+  dragElastic,
+  onDragEnd,
+}) => {
+  const [status, setStatus] = useState('loading');
+  const imgRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete) {
+      setStatus(img.naturalWidth > 0 ? 'loaded' : 'error');
+    } else {
+      setStatus('loading');
+    }
+  }, [src]);
+
+  if (status === 'error') {
+    return (
+      <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#141414] text-off-white/75">
+        <span className="text-[10px] font-mono uppercase tracking-widest text-accent mb-2">
+          Preview Unavailable
+        </span>
+        <span className="text-xs font-serif text-off-white/80 max-w-xs">{caption}</span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative w-full h-full">
+      {status === 'loading' && (
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 bg-[#1a1a1a] flex items-center justify-center ${
+            shouldReduceMotion ? '' : 'animate-pulse'
+          }`}
+        >
+          <span className="text-[10px] font-mono uppercase tracking-widest text-white/40">
+            Loading preview…
+          </span>
+        </div>
+      )}
+      <motion.img
+        ref={imgRef}
+        src={src}
+        alt={alt}
+        loading={lazy ? 'lazy' : 'eager'}
+        decoding="async"
+        onLoad={() => setStatus('loaded')}
+        onError={() => setStatus('error')}
+        initial={initial}
+        animate={{
+          ...(animate || {}),
+          opacity: status === 'loaded' ? (animate?.opacity ?? 1) : 0,
+        }}
+        exit={exit}
+        transition={transition}
+        drag={drag}
+        dragConstraints={dragConstraints}
+        dragElastic={dragElastic}
+        onDragEnd={onDragEnd}
+        className={className}
+      />
+    </div>
+  );
+};
 
 // Visual 1: AI Evaluation System - OCR & AI Grading Sheet
 export const AiEvaluationVisual = () => {
@@ -291,10 +369,12 @@ const ScreenshotGalleryVisual = ({
           className={`relative w-full aspect-[16/9] rounded overflow-hidden border border-white/15 shadow-lg ${viewportBgClass}`}
         >
           <AnimatePresence mode="wait">
-            <motion.img
+            <ScreenshotImage
               key={current.id}
               src={current.src}
               alt={`${projectLabel} — ${current.caption}`}
+              caption={current.caption}
+              lazy={true}
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0.35, scale: 1.01 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0.35 }}
@@ -307,7 +387,7 @@ const ScreenshotGalleryVisual = ({
             type="button"
             onClick={prev}
             aria-label="Previous screenshot"
-            className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-deep-dark/80 hover:bg-accent text-white text-xs flex items-center justify-center backdrop-blur-sm border border-white/15 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-7 sm:h-7 rounded-full bg-deep-dark/80 hover:bg-accent active:scale-95 text-white text-sm sm:text-xs flex items-center justify-center backdrop-blur-sm border border-white/15 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             ‹
           </button>
@@ -315,13 +395,13 @@ const ScreenshotGalleryVisual = ({
             type="button"
             onClick={next}
             aria-label="Next screenshot"
-            className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-deep-dark/80 hover:bg-accent text-white text-xs flex items-center justify-center backdrop-blur-sm border border-white/15 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-7 sm:h-7 rounded-full bg-deep-dark/80 hover:bg-accent active:scale-95 text-white text-sm sm:text-xs flex items-center justify-center backdrop-blur-sm border border-white/15 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             ›
           </button>
 
           <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between pointer-events-none">
-            <span className="text-[10px] font-mono bg-deep-dark/85 text-white/90 px-2 py-0.5 rounded backdrop-blur-sm border border-white/10">
+            <span className="text-[10px] font-mono bg-deep-dark/85 text-white/90 px-2 py-0.5 rounded backdrop-blur-sm border border-white/10 truncate max-w-full">
               {current.caption}
             </span>
           </div>
@@ -342,10 +422,10 @@ const ScreenshotGalleryVisual = ({
                   e.stopPropagation();
                   setActiveIndex(idx);
                 }}
-                className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                className={`text-[10px] font-mono uppercase tracking-wider min-h-[32px] sm:min-h-0 px-2.5 py-1 sm:px-2 sm:py-0.5 rounded border transition-all active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   isActive
                     ? activeTabClassName
-                    : 'bg-white/5 text-white/60 border-white/10 hover:text-white hover:border-white/25'
+                    : 'bg-white/5 text-white/65 border-white/10 hover:text-white hover:border-white/25'
                 }`}
               >
                 {screen.label}
@@ -637,11 +717,12 @@ const ModalScreenshotGallery = ({ screens, projectTitle }) => {
       {/* Main Image Stage */}
       <div className="relative w-full aspect-[16/9] max-h-[440px] bg-[#141414] overflow-hidden flex items-center justify-center">
         <AnimatePresence mode="wait" custom={direction}>
-          <motion.img
+          <ScreenshotImage
             key={current.id}
             src={current.src}
             alt={`${projectTitle} — ${current.caption}`}
-            custom={direction}
+            caption={current.caption}
+            lazy={false}
             initial={
               shouldReduceMotion
                 ? { opacity: 1 }
@@ -670,7 +751,7 @@ const ModalScreenshotGallery = ({ screens, projectTitle }) => {
               type="button"
               onClick={handlePrev}
               aria-label="Previous screenshot"
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-deep-dark/85 hover:bg-accent text-off-white flex items-center justify-center border border-white/20 backdrop-blur-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-deep-dark/85 hover:bg-accent active:scale-95 text-off-white flex items-center justify-center border border-white/20 backdrop-blur-sm transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               ‹
             </button>
@@ -678,7 +759,7 @@ const ModalScreenshotGallery = ({ screens, projectTitle }) => {
               type="button"
               onClick={handleNext}
               aria-label="Next screenshot"
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-deep-dark/85 hover:bg-accent text-off-white flex items-center justify-center border border-white/20 backdrop-blur-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-deep-dark/85 hover:bg-accent active:scale-95 text-off-white flex items-center justify-center border border-white/20 backdrop-blur-sm transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               ›
             </button>
@@ -701,7 +782,7 @@ const ModalScreenshotGallery = ({ screens, projectTitle }) => {
 
         {hasMultiple && (
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1.5" role="group" aria-label="Screenshot selector">
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Screenshot selector">
               {screens.map((screen, idx) => {
                 const isActive = idx === safeIndex;
                 return (
@@ -711,7 +792,7 @@ const ModalScreenshotGallery = ({ screens, projectTitle }) => {
                     aria-label={`View ${screen.label} screenshot`}
                     aria-pressed={isActive}
                     onClick={() => goToIndex(idx)}
-                    className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-sm border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                    className={`text-[10px] font-mono uppercase tracking-wider min-h-[36px] sm:min-h-0 px-2.5 py-1.5 sm:px-2 sm:py-0.5 rounded-sm border transition-all active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                       isActive
                         ? 'bg-accent text-off-white border-accent'
                         : 'bg-white/5 text-white/65 border-white/10 hover:text-white hover:border-white/30'

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import {
   motion,
   AnimatePresence,
@@ -385,7 +385,7 @@ const FinalReportAction = ({ url }) => {
   );
 };
 
-const ProjectCard = ({
+const ProjectCard = React.memo(({
   project,
   index,
   isExpanded,
@@ -404,8 +404,8 @@ const ProjectCard = ({
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    rotateYRaw.set(px * 5);
-    rotateXRaw.set(-py * 5);
+    rotateYRaw.set(px * 4);
+    rotateXRaw.set(-py * 4);
   };
 
   const resetTilt = () => {
@@ -607,7 +607,7 @@ const ProjectCard = ({
             <button
               type="button"
               onClick={() => onOpenModal(project)}
-              className="text-xs font-semibold tracking-widest uppercase border-b border-accent pb-0.5 text-accent hover:opacity-80 transition-opacity flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="text-xs font-semibold tracking-widest uppercase border-b border-accent py-1.5 sm:py-0.5 text-accent hover:opacity-80 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <span>Explore Project</span>
               <span>→</span>
@@ -616,7 +616,7 @@ const ProjectCard = ({
               type="button"
               aria-expanded={isExpanded}
               onClick={() => onToggleDetails(project.id)}
-              className="text-xs font-semibold tracking-widest uppercase border-b border-deep-dark/40 pb-0.5 text-deep-dark/70 hover:text-accent hover:border-accent transition-colors flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="text-xs font-semibold tracking-widest uppercase border-b border-deep-dark/40 py-1.5 sm:py-0.5 text-deep-dark/70 hover:text-accent hover:border-accent active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <span>{isExpanded ? 'Hide Specs' : 'Quick Specs'}</span>
               <span>{isExpanded ? '▴' : '▾'}</span>
@@ -660,7 +660,7 @@ const ProjectCard = ({
       </div>
     </motion.article>
   );
-};
+});
 
 const ProjectDetailModal = ({ project, onClose, onSelectProject, allProjects }) => {
   const shouldReduceMotion = useReducedMotion();
@@ -1070,33 +1070,60 @@ const ProjectDetailModal = ({ project, onClose, onSelectProject, allProjects }) 
   );
 };
 
+const ENGINEERING_FILTER_STORAGE_KEY = 'portfolio_projects_filter';
+
+const getInitialFilter = () => {
+  try {
+    const saved = window.sessionStorage?.getItem(ENGINEERING_FILTER_STORAGE_KEY);
+    if (saved && FILTER_CATEGORIES.includes(saved)) {
+      return saved;
+    }
+  } catch {
+    // Ignore storage access errors in restricted browsing contexts
+  }
+  return 'All Projects';
+};
+
 const EngineeringStories = () => {
-  const [selectedFilter, setSelectedFilter] = useState('All Projects');
+  const [selectedFilter, setSelectedFilter] = useState(getInitialFilter);
   const [expandedProjects, setExpandedProjects] = useState({});
   const [activeModalProject, setActiveModalProject] = useState(null);
   const shouldReduceMotion = useReducedMotion();
 
-  const toggleDetails = (id) => {
+  const handleFilterChange = useCallback((category) => {
+    setSelectedFilter(category);
+    try {
+      window.sessionStorage?.setItem(ENGINEERING_FILTER_STORAGE_KEY, category);
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
+
+  const toggleDetails = useCallback((id) => {
     setExpandedProjects((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
+  }, []);
 
   const closeModal = useCallback(() => setActiveModalProject(null), []);
 
-  const categoryCounts = FILTER_CATEGORIES.reduce((acc, cat) => {
-    acc[cat] =
-      cat === 'All Projects'
-        ? projects.length
-        : projects.filter((p) => p.filterCategories.includes(cat)).length;
-    return acc;
-  }, {});
+  const categoryCounts = useMemo(
+    () =>
+      FILTER_CATEGORIES.reduce((acc, cat) => {
+        acc[cat] =
+          cat === 'All Projects'
+            ? projects.length
+            : projects.filter((p) => p.filterCategories.includes(cat)).length;
+        return acc;
+      }, {}),
+    []
+  );
 
-  const filteredProjects = projects.filter((project) => {
-    if (selectedFilter === 'All Projects') return true;
-    return project.filterCategories.includes(selectedFilter);
-  });
+  const filteredProjects = useMemo(() => {
+    if (selectedFilter === 'All Projects') return projects;
+    return projects.filter((project) => project.filterCategories.includes(selectedFilter));
+  }, [selectedFilter]);
 
   return (
-    <section id="projects" className="w-full bg-off-white text-deep-dark py-32 px-6 md:px-12">
+    <section id="projects" className="w-full overflow-x-clip bg-off-white text-deep-dark py-32 px-6 md:px-12">
       <div className="max-w-[1400px] mx-auto">
         {/* Section Header */}
         <motion.div
@@ -1116,7 +1143,7 @@ const EngineeringStories = () => {
               STORIES
             </h2>
           </div>
-          <p className="text-sm uppercase tracking-widest font-semibold text-deep-dark/40 max-w-xs md:text-right hidden md:block">
+          <p className="text-sm uppercase tracking-widest font-semibold text-deep-dark/60 max-w-xs md:text-right hidden md:block">
             Documenting the architecture and execution of complex systems.
           </p>
         </motion.div>
@@ -1127,8 +1154,8 @@ const EngineeringStories = () => {
           aria-label="Filter projects by category"
           className="mb-20 flex flex-wrap items-center justify-between gap-4 border-b border-deep-dark/10 pb-6 text-xs font-semibold tracking-widest uppercase"
         >
-          <div className="flex flex-wrap items-center gap-3 sm:gap-5 md:gap-8">
-            <span className="text-deep-dark/40">Category /</span>
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-5 md:gap-8">
+            <span className="text-deep-dark/60">Category /</span>
             {FILTER_CATEGORIES.map((cat) => {
               const isActive = selectedFilter === cat;
               return (
@@ -1137,16 +1164,16 @@ const EngineeringStories = () => {
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setSelectedFilter(cat)}
-                  className={`relative py-1.5 px-2.5 rounded-sm transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  onClick={() => handleFilterChange(cat)}
+                  className={`relative min-h-[36px] sm:min-h-0 py-2 sm:py-1.5 px-3 sm:px-2.5 rounded-sm transition-all duration-200 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     isActive
                       ? 'bg-accent text-off-white'
-                      : 'text-deep-dark/65 hover:text-accent hover:bg-accent/5'
+                      : 'text-deep-dark/70 hover:text-accent hover:bg-accent/5'
                   }`}
                 >
                   <span>
                     {cat}{' '}
-                    <span className={`text-[10px] font-mono ${isActive ? 'text-off-white/80' : 'opacity-60'}`}>
+                    <span className={`text-[10px] font-mono ${isActive ? 'text-off-white/85' : 'opacity-70'}`}>
                       ({categoryCounts[cat]})
                     </span>
                   </span>
@@ -1158,13 +1185,17 @@ const EngineeringStories = () => {
           {selectedFilter !== 'All Projects' && (
             <button
               type="button"
-              onClick={() => setSelectedFilter('All Projects')}
-              className="text-[11px] font-mono text-accent border-b border-accent/40 hover:border-accent pb-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              onClick={() => handleFilterChange('All Projects')}
+              className="text-[11px] font-mono text-accent border-b border-accent/40 hover:border-accent py-1 sm:py-0.5 active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Show All Projects ({projects.length})
             </button>
           )}
         </div>
+
+        <p className="sr-only" aria-live="polite">
+          Showing {filteredProjects.length} projects in {selectedFilter}
+        </p>
 
         {/* Stories List */}
         <motion.div layout className="flex flex-col gap-24">
@@ -1182,6 +1213,20 @@ const EngineeringStories = () => {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {/* Return to Filter Bar Navigation */}
+        <div className="mt-16 pt-8 border-t border-deep-dark/10 flex flex-wrap items-center justify-between gap-4 text-xs font-mono uppercase tracking-widest text-deep-dark/60">
+          <span>
+            Showing {filteredProjects.length} of {projects.length} projects ({selectedFilter})
+          </span>
+          <button
+            type="button"
+            onClick={() => scrollToSection('projects')}
+            className="text-deep-dark hover:text-accent border-b border-deep-dark/30 hover:border-accent py-1 active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            Back to Category Filters &uarr;
+          </button>
+        </div>
       </div>
 
       {/* Full Case Study Modal */}
