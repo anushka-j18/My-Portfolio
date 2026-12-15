@@ -19,7 +19,7 @@ const EditorsNote = () => {
           className="flex flex-col items-center mb-24 text-center"
         >
           <span className="text-accent text-sm font-semibold tracking-widest-lg uppercase mb-4">Section 02</span>
-          <h2 className="text-5xl md:text-7xl font-serif">EDITOR'S NOTE</h2>
+          <h2 className="text-5xl md:text-7xl font-serif">THE STORY SO FAR</h2>
           <div className="w-12 h-[1px] bg-off-white/30 mt-8"></div>
         </motion.div>
 
