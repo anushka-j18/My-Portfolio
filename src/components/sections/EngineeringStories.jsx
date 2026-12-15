@@ -1,5 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import {
+  motion,
+  AnimatePresence,
+  useMotionValue,
+  useSpring,
+  useReducedMotion,
+} from 'framer-motion';
 import {
   AiEvaluationVisual,
   MyraaPaytmVisual,
@@ -13,11 +19,10 @@ import {
 } from './ProjectVisuals';
 
 const FILTER_CATEGORIES = [
-  'All',
+  'All Projects',
   'AI / GenAI',
   'Full Stack',
   'Computer Vision',
-  'Backend Engineering',
 ];
 
 const projects = [
@@ -35,16 +40,16 @@ const projects = [
     highlights: [
       'Solo full-stack development with end-to-end ownership across frontend, backend APIs, and MongoDB schemas.',
       'Automated OCR extraction pipeline and rubric-driven LLM scoring validated on 100 test papers.',
-      'Role-based teacher dashboard with manual score verification, feedback overrides, and batch export.'
+      'Role-based teacher dashboard with manual score verification, feedback overrides, and batch export.',
     ],
     extendedFeatures: [
       'Configurable grading modes tailored for various subject rubrics.',
-      'Automated fallback mechanisms ensuring human review on low-confidence extractions.'
+      'Automated fallback mechanisms ensuring human review on low-confidence extractions.',
     ],
     challenges: [
       'Extracting handwritten answers reliably across diverse handwriting styles.',
       'Strict rubric prompt engineering to prevent model hallucination and grading drift.',
-      'Architecting scalable MongoDB collections for teachers, students, and evaluation records.'
+      'Architecting scalable MongoDB collections for teachers, students, and evaluation records.',
     ],
     timeline: { duration: '2 Months', period: '1 May 2026 – 30 June 2026' },
     githubLink: 'https://github.com/anushka-j18/AI-EVALUATION-SYSTEM',
@@ -56,12 +61,12 @@ const projects = [
     id: '02',
     title: 'MYRAA',
     subtitle: 'Autonomous AI Teammate for Digital Payments & Resolution',
-    filterCategories: ['AI / GenAI', 'Full Stack', 'Backend Engineering'],
+    filterCategories: ['AI / GenAI', 'Full Stack'],
     note: 'FINALIST • Paytm Build for India AI Hackathon 2026',
     metaTags: [
       'Team: PANTHERS',
       'Theme: Autonomous AI Teammates',
-      '10 Indian Languages'
+      '10 Indian Languages',
     ],
     description:
       'Multilingual voice-first AI teammate supporting 10 Indian languages via Gemini Live, engineered with dual-side payment verification, deterministic policy guardrails, and human-in-the-loop escalation.',
@@ -71,15 +76,15 @@ const projects = [
     highlights: [
       'Gemini Live Voice & 10-Language Support: Real-time voice and text assistance across 10 Indian languages (English, Hindi/Hinglish, Marathi, Gujarati, Tamil, Telugu, Bengali, Kannada, Malayalam, Punjabi) sharing unified memory.',
       'Dual-Side Payment Verification: Cross-checks sender payment switch records against merchant ledgers, treating uploaded screenshots strictly as unverified until backend confirmation.',
-      'Deterministic Policy Guardrails & Escalation: Code-enforced decision tiers (AUTO / APPROVAL / ESCALATE / BLOCKED) preventing unauthorized refunds, paired with Playwright bank-portal automation and human copilot takeover.'
+      'Deterministic Policy Guardrails & Escalation: Code-enforced decision tiers (AUTO / APPROVAL / ESCALATE / BLOCKED) preventing unauthorized refunds, paired with Playwright bank-portal automation and human copilot takeover.',
     ],
     extendedFeatures: [
       'Persistent complaint lifecycle tracking (MYR-YYYY-NNNNN) with duplicate prevention, searchable audit logs, and Gemini vision UTR extraction.',
-      'Automated overdue monitoring with exponential backoff, first-click-wins supervisor approvals, and synchronized Supervisor Ops console.'
+      'Automated overdue monitoring with exponential backoff, first-click-wins supervisor approvals, and synchronized Supervisor Ops console.',
     ],
     challenges: [
       'Enforcing code-level guardrails so LLM tool calls cannot bypass supervisor approval tiers or initiate unauthorized refunds.',
-      'Maintaining strict active-language lock and real-time WebSocket voice/chat synchronization across customer, merchant, and ops views.'
+      'Maintaining strict active-language lock and real-time WebSocket voice/chat synchronization across customer, merchant, and ops views.',
     ],
     timeline: { duration: 'Hackathon Finale', period: 'Paytm Build for India AI Hackathon 2026' },
     githubLink: 'https://github.com/anushka-j18/Paytm-Finale-Submission-Theme-3-',
@@ -90,7 +95,7 @@ const projects = [
     id: '03',
     title: 'Nucleus',
     subtitle: 'GenAI Context Compression Engine',
-    filterCategories: ['AI / GenAI', 'Backend Engineering'],
+    filterCategories: ['AI / GenAI'],
     note: 'InnovaHack Finalist',
     description:
       'High-performance context compression engine that optimizes LLM token efficiency and memory retention through two-stage intelligent semantic chunking.',
@@ -100,15 +105,15 @@ const projects = [
     highlights: [
       'Scaled supported context capacity from ~500 to 200,000 characters while preserving critical semantic context.',
       'Engineered two-stage semantic chunking and embedding retrieval validated with strict Pydantic models.',
-      'Selected as a Finalist in the InnovaHack hackathon among competitive nationwide submissions.'
+      'Selected as a Finalist in the InnovaHack hackathon among competitive nationwide submissions.',
     ],
     extendedFeatures: [
       'Intelligent conversation history management within tight LLM context windows.',
-      'FastAPI-based async architecture designed for high-throughput batch compression.'
+      'FastAPI-based async architecture designed for high-throughput batch compression.',
     ],
     challenges: [
       'Preserving semantic continuity while compressing long conversational histories.',
-      'Balancing embedding lookups with ultra-low latency response requirements.'
+      'Balancing embedding lookups with ultra-low latency response requirements.',
     ],
     timeline: { duration: 'Hackathon', period: 'InnovaHack Finalist' },
     githubLink: 'https://github.com/anushka-j18/InnovaHack-Round-2---Nucleus',
@@ -123,7 +128,7 @@ const projects = [
     note: 'Academic Capstone Project',
     metaTags: [
       'Category: Academic Capstone Project',
-      'Duration: July 2026 – March 2027'
+      'Duration: July 2026 – March 2027',
     ],
     description:
       'An AI-powered fact verification platform that researches claims across multiple sources, independently verifies information, and generates citation-backed reports with confidence scores.',
@@ -134,15 +139,15 @@ const projects = [
       'Multi-agent research and information retrieval.',
       'Independent claim verification across multiple sources.',
       'Citation-backed report generation.',
-      'Confidence scoring and orchestration using a state-based workflow.'
+      'Confidence scoring and orchestration using a state-based workflow.',
     ],
     extendedFeatures: [
       'Local LLM inference and OCR exploration for structured document verification.',
-      'Centralized state-transition tracking and structured audit logging across verification runs.'
+      'Centralized state-transition tracking and structured audit logging across verification runs.',
     ],
     challenges: [
       'Orchestrating concurrent agent tasks cleanly within a state-based workflow.',
-      'Synthesizing conflicting evidentiary sources into calibrated, citation-backed confidence ratings.'
+      'Synthesizing conflicting evidentiary sources into calibrated, citation-backed confidence ratings.',
     ],
     timeline: { duration: 'Academic Capstone Project', period: 'July 2026 – March 2027' },
     githubLink: 'https://github.com/anushka-j18/FactForge-',
@@ -164,15 +169,15 @@ const projects = [
     highlights: [
       'Complete end-to-end MERN architecture managing product catalog, inventory state, and order lifecycles.',
       'Integrated Stripe Checkout with secure webhook verification and atomic inventory updates.',
-      'Awarded 1st Runner-Up (2nd Prize) at the Linpack Intra-Club Hackathon for architecture and responsive UX.'
+      'Awarded 1st Runner-Up (2nd Prize) at the Linpack Intra-Club Hackathon for architecture and responsive UX.',
     ],
     extendedFeatures: [
       'JWT authentication with secure HTTP-only cookies and role-based route guards.',
-      'Optimistic UI state updates for immediate cart and checkout feedback.'
+      'Optimistic UI state updates for immediate cart and checkout feedback.',
     ],
     challenges: [
       'Designing a scalable REST API architecture for concurrent order placement.',
-      'Maintaining absolute database consistency during active checkout sessions.'
+      'Maintaining absolute database consistency during active checkout sessions.',
     ],
     timeline: { duration: '1 Month', period: 'Dec 2025 – Jan 2026' },
     githubLink: 'https://github.com/anushka-j18/XURVA',
@@ -193,15 +198,15 @@ const projects = [
     highlights: [
       'Designed, built, and deployed end-to-end within a strict 75-minute hackathon challenge.',
       'Interactive weekly timetable with drag-and-drop rescheduling and assignment tracking.',
-      'Won 1st Place at the PromptX Hackathon organized by the CSI chapter.'
+      'Won 1st Place at the PromptX Hackathon organized by the CSI chapter.',
     ],
     extendedFeatures: [
       'Customizable reminder notifications and Pomodoro study timer sessions.',
-      'Supabase PostgreSQL integration with real-time state synchronization.'
+      'Supabase PostgreSQL integration with real-time state synchronization.',
     ],
     challenges: [
       'Delivering a fully responsive, bug-free web application under high time pressure.',
-      'Implementing fluid drag-and-drop timetable reordering without layout glitches.'
+      'Implementing fluid drag-and-drop timetable reordering without layout glitches.',
     ],
     timeline: { duration: '75 Mins', period: 'PromptX Hackathon Winner' },
     githubLink: 'https://github.com/anushka-j18/Studyplannerr',
@@ -222,15 +227,15 @@ const projects = [
     highlights: [
       'Engineered interactive 3D monument visualizations using React Three Fiber and Three.js.',
       'Integrated custom YOLOv8 model achieving 92% monument detection accuracy.',
-      'Connected Google Maps routing with OpenAI conversational assistance for smart itineraries.'
+      'Connected Google Maps routing with OpenAI conversational assistance for smart itineraries.',
     ],
     extendedFeatures: [
       'Optimized high-poly 3D mesh rendering for seamless mobile and desktop frame rates.',
-      'Context-aware conversational bot delivering localized historical trivia on demand.'
+      'Context-aware conversational bot delivering localized historical trivia on demand.',
     ],
     challenges: [
       'Rendering complex 3D monument meshes with minimal latency on mobile browsers.',
-      'Ensuring high detection reliability across diverse outdoor lighting conditions.'
+      'Ensuring high detection reliability across diverse outdoor lighting conditions.',
     ],
     timeline: { duration: '2 Months', period: 'Feb 2026 – Apr 2026' },
     VisualComponent: HistoriAiVisual,
@@ -249,15 +254,15 @@ const projects = [
     highlights: [
       'YOLOv7 object detection pipeline trained for localized radiographic fracture detection.',
       'Optimized PyTorch model export to ONNX runtime for rapid, low-latency CPU/GPU inference.',
-      'Standardized medical image pre-processing and contrast normalization pipeline.'
+      'Standardized medical image pre-processing and contrast normalization pipeline.',
     ],
     extendedFeatures: [
       'Benchmarked inference speed across raw PyTorch vs. quantized ONNX models.',
-      'Evaluated precision-recall curves on challenging radiographic joint scans.'
+      'Evaluated precision-recall curves on challenging radiographic joint scans.',
     ],
     challenges: [
       'Exporting PyTorch weights to quantized ONNX format for accelerated inference.',
-      'Evaluating precision boundaries for orthopedic joint and fracture localization.'
+      'Evaluating precision boundaries for orthopedic joint and fracture localization.',
     ],
     timeline: { duration: 'Computer Vision', period: 'Research MVP' },
     VisualComponent: OrthoScanVisual,
@@ -276,20 +281,20 @@ const projects = [
     highlights: [
       'Touch-friendly interface optimized for rapid courtside mobile score entry.',
       'Customizable match rules including sudden death, points-to-win, and set histories.',
-      'Zero-latency client-side state management with instant game resets.'
+      'Zero-latency client-side state management with instant game resets.',
     ],
     extendedFeatures: [
       'Complete historical set record keeping and score summary view.',
-      'Lightweight, responsive layout tested across mobile viewports.'
+      'Lightweight, responsive layout tested across mobile viewports.',
     ],
     challenges: [
       'Designing an intuitive and accessible UI for quick score recording under physical activity.',
-      'Managing application state cleanly for match history and game resets.'
+      'Managing application state cleanly for match history and game resets.',
     ],
     timeline: { duration: '1 Day', period: 'Side Project' },
     liveLink: 'https://v0-badminton-score-counter.vercel.app/',
     VisualComponent: BadmintonVisual,
-  }
+  },
 ];
 
 const FinalReportAction = ({ url }) => {
@@ -333,7 +338,285 @@ const FinalReportAction = ({ url }) => {
   );
 };
 
+const ProjectCard = ({
+  project,
+  index,
+  isExpanded,
+  onToggleDetails,
+  onOpenModal,
+  shouldReduceMotion,
+}) => {
+  const Visual = project.VisualComponent;
+  const rotateXRaw = useMotionValue(0);
+  const rotateYRaw = useMotionValue(0);
+  const rotateX = useSpring(rotateXRaw, { stiffness: 220, damping: 24 });
+  const rotateY = useSpring(rotateYRaw, { stiffness: 220, damping: 24 });
+
+  const handlePointerMove = (e) => {
+    if (shouldReduceMotion || e.pointerType === 'touch') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    rotateYRaw.set(px * 5);
+    rotateXRaw.set(-py * 5);
+  };
+
+  const resetTilt = () => {
+    rotateXRaw.set(0);
+    rotateYRaw.set(0);
+  };
+
+  return (
+    <motion.article
+      layout="position"
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.06 }}
+      exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+      transition={{
+        duration: shouldReduceMotion ? 0 : 0.45,
+        delay: shouldReduceMotion ? 0 : Math.min(index * 0.05, 0.2),
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      className={`group/card flex flex-col gap-10 ${
+        index % 2 !== 0 ? 'lg:flex-row-reverse' : 'lg:flex-row'
+      } items-center`}
+    >
+      {/* Visual / Architecture Diagram with subtle 3D tilt, zoom, and EXPLORE PROJECT indicator */}
+      <div className="w-full lg:w-1/2 [perspective:1100px]">
+        <motion.div
+          role="button"
+          tabIndex={0}
+          aria-label={`Explore ${project.title} project details`}
+          onClick={() => onOpenModal(project)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onOpenModal(project);
+            }
+          }}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={resetTilt}
+          whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
+          style={shouldReduceMotion ? undefined : { rotateX, rotateY }}
+          className="group/visual w-full aspect-[4/3] bg-soft-gray relative overflow-hidden border border-deep-dark/15 hover:border-accent/60 hover:shadow-[0_24px_48px_-24px_rgba(17,17,17,0.28)] transition-[border-color,box-shadow] duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 will-change-transform"
+        >
+          <Visual />
+
+          <div className="absolute top-4 left-4 text-xs font-semibold tracking-widest uppercase text-white/90 z-20 bg-deep-dark/80 group-hover/card:bg-accent transition-colors duration-300 px-2.5 py-1 rounded backdrop-blur-sm">
+            Fig. {project.id}
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="absolute bottom-3.5 right-3.5 z-20 pointer-events-none flex items-center gap-1.5 text-[10px] font-mono font-semibold tracking-widest uppercase px-3 py-1 rounded-sm border border-white/20 bg-deep-dark/85 text-off-white backdrop-blur-sm transition-all duration-300 opacity-90 lg:opacity-0 lg:translate-y-1.5 lg:group-hover/card:opacity-100 lg:group-hover/card:translate-y-0 lg:group-focus-within/card:opacity-100 lg:group-focus-within/card:translate-y-0 group-hover/card:border-accent group-hover/card:bg-accent"
+          >
+            <span>Explore Project</span>
+            <span>&rarr;</span>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Story Content */}
+      <div className="w-full lg:w-1/2 flex flex-col justify-center xl:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span className="text-accent font-serif text-2xl italic transition-transform duration-300 group-hover/card:translate-x-0.5">
+            No. {project.id}
+          </span>
+          {project.note && (
+            <span className="text-[11px] font-mono tracking-wider uppercase text-accent font-semibold px-2.5 py-0.5 bg-accent/10 rounded border border-accent/30">
+              {project.note}
+            </span>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => onOpenModal(project)}
+          className="text-left group/title cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm self-start"
+        >
+          <h3 className="text-3xl md:text-4xl font-serif mb-1 leading-tight group-hover/card:text-accent transition-colors duration-200">
+            {project.title}
+          </h3>
+        </button>
+        <h4 className="text-xs md:text-sm font-medium text-deep-dark/60 mb-3 uppercase tracking-wider">
+          {project.subtitle}
+        </h4>
+
+        {project.metaTags && (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-deep-dark/70 mb-4">
+            {project.metaTags.map((tag, idx) => (
+              <React.Fragment key={tag}>
+                {idx > 0 && <span className="text-accent/50">•</span>}
+                <span>{tag}</span>
+              </React.Fragment>
+            ))}
+          </div>
+        )}
+
+        {/* Crisp description */}
+        <p className="text-base text-deep-dark/80 leading-relaxed mb-4 font-serif">
+          {project.description}
+        </p>
+
+        {/* Contribution Reveal */}
+        {project.contribution && (
+          <div className="mb-5 pl-3 border-l border-deep-dark/15 group-hover/card:border-accent transition-colors duration-300 text-xs font-serif text-deep-dark/70 leading-relaxed">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-accent font-semibold mr-1.5">
+              Contribution:
+            </span>
+            {project.contribution}
+          </div>
+        )}
+
+        {/* Compact Tech Badges */}
+        <div className="mb-5">
+          <div className="text-[10px] font-mono uppercase tracking-widest text-deep-dark/50 mb-2 font-semibold">
+            Tech Stack
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {project.tech.map((t) => (
+              <span
+                key={t}
+                className="text-xs font-mono bg-deep-dark/5 text-deep-dark/80 px-2 py-0.5 rounded border border-deep-dark/10 group-hover/card:border-deep-dark/20 transition-colors"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Top Key Highlights */}
+        <div className="mb-6">
+          <div className="text-[10px] font-mono uppercase tracking-widest text-deep-dark/50 mb-2 font-semibold">
+            Key Technical Highlights
+          </div>
+          <ul className="space-y-2 text-sm text-deep-dark/85 font-serif">
+            {project.highlights.map((h, i) => (
+              <li key={i} className="flex items-start gap-2 leading-snug">
+                <span className="text-accent font-bold text-xs mt-0.5 shrink-0">✦</span>
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Expandable Details Drawer */}
+        <AnimatePresence>
+          {isExpanded && (
+            <motion.div
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.3 }}
+              className="overflow-hidden border-t border-deep-dark/10 pt-4 mb-6 space-y-4"
+            >
+              {project.extendedFeatures && (
+                <div>
+                  <h5 className="text-[10px] font-mono uppercase tracking-widest text-deep-dark/50 mb-1.5 font-semibold">
+                    Additional Features
+                  </h5>
+                  <ul className="list-disc list-outside ml-4 text-xs font-serif text-deep-dark/80 space-y-1">
+                    {project.extendedFeatures.map((f, i) => (
+                      <li key={i}>{f}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {project.challenges && (
+                <div>
+                  <h5 className="text-[10px] font-mono uppercase tracking-widest text-deep-dark/50 mb-1.5 font-semibold">
+                    Engineering Challenges Tackled
+                  </h5>
+                  <ul className="list-disc list-outside ml-4 text-xs font-serif text-deep-dark/80 space-y-1">
+                    {project.challenges.map((c, i) => (
+                      <li key={i}>{c}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {project.timeline && (
+                <div className="text-xs font-mono text-deep-dark/60 pt-2 border-t border-deep-dark/5 flex flex-wrap gap-4">
+                  <span>
+                    <strong className="text-deep-dark/80">Duration:</strong>{' '}
+                    {project.timeline.duration}
+                  </span>
+                  <span>
+                    <strong className="text-deep-dark/80">Timeline:</strong>{' '}
+                    {project.timeline.period}
+                  </span>
+                </div>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Action Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-deep-dark/10">
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => onOpenModal(project)}
+              className="text-xs font-semibold tracking-widest uppercase border-b border-accent pb-0.5 text-accent hover:opacity-80 transition-opacity flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <span>Explore Project</span>
+              <span>→</span>
+            </button>
+            <button
+              type="button"
+              aria-expanded={isExpanded}
+              onClick={() => onToggleDetails(project.id)}
+              className="text-xs font-semibold tracking-widest uppercase border-b border-deep-dark/40 pb-0.5 text-deep-dark/70 hover:text-accent hover:border-accent transition-colors flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <span>{isExpanded ? 'Hide Specs' : 'Quick Specs'}</span>
+              <span>{isExpanded ? '▴' : '▾'}</span>
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-5">
+            {project.finalReportUrl && (
+              <FinalReportAction url={project.finalReportUrl} />
+            )}
+            {project.githubLink && (
+              <a
+                href={project.githubLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-semibold tracking-widest uppercase border-b border-deep-dark pb-0.5 hover:text-accent hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                GitHub ↗
+              </a>
+            )}
+            {project.liveLink && (
+              <a
+                href={project.liveLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-semibold tracking-widest uppercase border-b border-accent pb-0.5 text-accent hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                Live Demo ↗
+              </a>
+            )}
+            {project.experienceLink && (
+              <a
+                href={project.experienceLink}
+                className="text-xs font-semibold tracking-widest uppercase border-b border-accent pb-0.5 text-accent hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                Experience →
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </motion.article>
+  );
+};
+
 const ProjectDetailModal = ({ project, onClose, onSelectProject, allProjects }) => {
+  const shouldReduceMotion = useReducedMotion();
   const currentIndex = project ? allProjects.findIndex((p) => p.id === project.id) : -1;
   const prevProject = currentIndex > 0 ? allProjects[currentIndex - 1] : null;
   const nextProject =
@@ -373,16 +656,17 @@ const ProjectDetailModal = ({ project, onClose, onSelectProject, allProjects }) 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
             onClick={onClose}
             className="absolute inset-0 bg-deep-dark/80 backdrop-blur-sm cursor-pointer"
           />
 
           {/* Editorial Case Study Dialog */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.97, y: 16 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.97, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 16 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 16 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.28, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 bg-off-white text-deep-dark w-full max-w-4xl border border-deep-dark/20 shadow-2xl overflow-y-auto max-h-[90vh] p-6 md:p-10"
           >
             {/* Top Navigation Bar */}
@@ -445,7 +729,7 @@ const ProjectDetailModal = ({ project, onClose, onSelectProject, allProjects }) 
             </div>
 
             {/* Interactive Visual Preview */}
-            <div className="w-full aspect-[16/9] max-h-[380px] mb-8 border border-deep-dark/15 overflow-hidden relative bg-soft-gray">
+            <div className="group/visual w-full aspect-[16/9] max-h-[380px] mb-8 border border-deep-dark/15 overflow-hidden relative bg-soft-gray">
               <project.VisualComponent />
             </div>
 
@@ -590,9 +874,10 @@ const ProjectDetailModal = ({ project, onClose, onSelectProject, allProjects }) 
 };
 
 const EngineeringStories = () => {
-  const [selectedFilter, setSelectedFilter] = useState('All');
+  const [selectedFilter, setSelectedFilter] = useState('All Projects');
   const [expandedProjects, setExpandedProjects] = useState({});
   const [activeModalProject, setActiveModalProject] = useState(null);
+  const shouldReduceMotion = useReducedMotion();
 
   const toggleDetails = (id) => {
     setExpandedProjects((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -602,31 +887,42 @@ const EngineeringStories = () => {
 
   const categoryCounts = FILTER_CATEGORIES.reduce((acc, cat) => {
     acc[cat] =
-      cat === 'All'
+      cat === 'All Projects'
         ? projects.length
         : projects.filter((p) => p.filterCategories.includes(cat)).length;
     return acc;
   }, {});
 
   const filteredProjects = projects.filter((project) => {
-    if (selectedFilter === 'All') return true;
+    if (selectedFilter === 'All Projects') return true;
     return project.filterCategories.includes(selectedFilter);
   });
 
   return (
     <section id="projects" className="w-full bg-off-white text-deep-dark py-32 px-6 md:px-12">
       <div className="max-w-[1400px] mx-auto">
-        
         {/* Section Header */}
-        <div className="mb-16 flex flex-col md:flex-row justify-between items-end border-b border-deep-dark/20 pb-8 gap-6">
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-16 flex flex-col md:flex-row justify-between items-start md:items-end border-b border-deep-dark/20 pb-8 gap-6"
+        >
           <div>
-            <span className="text-accent text-sm font-semibold tracking-widest-lg uppercase mb-4 block">Section 03</span>
-            <h2 className="text-5xl md:text-7xl font-serif">ENGINEERING<br/>STORIES</h2>
+            <span className="text-accent text-sm font-semibold tracking-widest-lg uppercase mb-4 block">
+              Section 03
+            </span>
+            <h2 className="text-5xl md:text-7xl font-serif">
+              ENGINEERING
+              <br />
+              STORIES
+            </h2>
           </div>
-          <p className="text-sm uppercase tracking-widest font-semibold text-deep-dark/40 max-w-xs text-right hidden md:block">
+          <p className="text-sm uppercase tracking-widest font-semibold text-deep-dark/40 max-w-xs md:text-right hidden md:block">
             Documenting the architecture and execution of complex systems.
           </p>
-        </div>
+        </motion.div>
 
         {/* Editorial Category Filter Tabs */}
         <div
@@ -634,7 +930,7 @@ const EngineeringStories = () => {
           aria-label="Filter projects by category"
           className="mb-20 flex flex-wrap items-center justify-between gap-4 border-b border-deep-dark/10 pb-6 text-xs font-semibold tracking-widest uppercase"
         >
-          <div className="flex flex-wrap items-center gap-5 md:gap-8">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-5 md:gap-8">
             <span className="text-deep-dark/40">Category /</span>
             {FILTER_CATEGORIES.map((cat) => {
               const isActive = selectedFilter === cat;
@@ -645,30 +941,27 @@ const EngineeringStories = () => {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setSelectedFilter(cat)}
-                  className={`relative py-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                    isActive ? 'text-accent font-bold' : 'text-deep-dark/60 hover:text-deep-dark'
+                  className={`relative py-1.5 px-2.5 rounded-sm transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                    isActive
+                      ? 'bg-accent text-off-white'
+                      : 'text-deep-dark/65 hover:text-accent hover:bg-accent/5'
                   }`}
                 >
                   <span>
                     {cat}{' '}
-                    <span className="text-[10px] font-mono opacity-60">({categoryCounts[cat]})</span>
+                    <span className={`text-[10px] font-mono ${isActive ? 'text-off-white/80' : 'opacity-60'}`}>
+                      ({categoryCounts[cat]})
+                    </span>
                   </span>
-                  {isActive && (
-                    <motion.div
-                      layoutId="filterIndicator"
-                      className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-accent"
-                      transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                    />
-                  )}
                 </button>
               );
             })}
           </div>
 
-          {selectedFilter !== 'All' && (
+          {selectedFilter !== 'All Projects' && (
             <button
               type="button"
-              onClick={() => setSelectedFilter('All')}
+              onClick={() => setSelectedFilter('All Projects')}
               className="text-[11px] font-mono text-accent border-b border-accent/40 hover:border-accent pb-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Show All Projects ({projects.length})
@@ -679,231 +972,19 @@ const EngineeringStories = () => {
         {/* Stories List */}
         <motion.div layout className="flex flex-col gap-24">
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, index) => {
-              const Visual = project.VisualComponent;
-              const isExpanded = !!expandedProjects[project.id];
-
-              return (
-                <motion.article
-                  layout
-                  key={project.id}
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className={`group/card flex flex-col gap-10 ${index % 2 !== 0 ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center`}
-                >
-                  
-                  {/* Visual / Architecture Diagram — Interactive Trigger */}
-                  <div
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Open full case study for ${project.title}`}
-                    onClick={() => setActiveModalProject(project)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setActiveModalProject(project);
-                      }
-                    }}
-                    className="w-full lg:w-1/2 aspect-[4/3] bg-soft-gray relative group overflow-hidden border border-deep-dark/10 hover:border-accent/50 transition-colors duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                  >
-                    <Visual />
-                    <div className="absolute top-4 left-4 text-xs font-semibold tracking-widest uppercase text-white/90 z-20 bg-deep-dark/75 group-hover/card:bg-accent transition-colors duration-300 px-2.5 py-1 rounded backdrop-blur-sm">
-                      Fig. {project.id}
-                    </div>
-                  </div>
-
-                  {/* Story Content */}
-                  <div className="w-full lg:w-1/2 flex flex-col justify-center xl:px-8">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <span className="text-accent font-serif text-2xl italic">No. {project.id}</span>
-                      {project.note && (
-                        <span className="text-[11px] font-mono tracking-wider uppercase text-accent font-semibold px-2.5 py-0.5 bg-accent/10 rounded border border-accent/30">
-                          {project.note}
-                        </span>
-                      )}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setActiveModalProject(project)}
-                      className="text-left group/title cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm self-start"
-                    >
-                      <h3 className="text-3xl md:text-4xl font-serif mb-1 leading-tight group-hover/title:text-accent transition-colors duration-200">
-                        {project.title}
-                      </h3>
-                    </button>
-                    <h4 className="text-xs md:text-sm font-medium text-deep-dark/60 mb-3 uppercase tracking-wider">{project.subtitle}</h4>
-
-                    {project.metaTags && (
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-deep-dark/70 mb-4">
-                        {project.metaTags.map((tag, idx) => (
-                          <React.Fragment key={tag}>
-                            {idx > 0 && <span className="text-accent/50">•</span>}
-                            <span>{tag}</span>
-                          </React.Fragment>
-                        ))}
-                      </div>
-                    )}
-
-                    {/* Crisp description */}
-                    <p className="text-base text-deep-dark/80 leading-relaxed mb-4 font-serif">
-                      {project.description}
-                    </p>
-
-                    {/* Subtle Hover/Focus Contribution Reveal (also accessible inline on touch) */}
-                    {project.contribution && (
-                      <div className="mb-5 pl-3 border-l border-deep-dark/15 group-hover/card:border-accent transition-colors duration-300 text-xs font-serif text-deep-dark/70 leading-relaxed">
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-accent font-semibold mr-1.5">
-                          Contribution:
-                        </span>
-                        {project.contribution}
-                      </div>
-                    )}
-
-                    {/* Compact Tech Badges */}
-                    <div className="mb-5">
-                      <div className="text-[10px] font-mono uppercase tracking-widest text-deep-dark/50 mb-2 font-semibold">
-                        Tech Stack
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.tech.map((t) => (
-                          <span 
-                            key={t} 
-                            className="text-xs font-mono bg-deep-dark/5 text-deep-dark/80 px-2 py-0.5 rounded border border-deep-dark/10"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Top Key Highlights */}
-                    <div className="mb-6">
-                      <div className="text-[10px] font-mono uppercase tracking-widest text-deep-dark/50 mb-2 font-semibold">
-                        Key Technical Highlights
-                      </div>
-                      <ul className="space-y-2 text-sm text-deep-dark/85 font-serif">
-                        {project.highlights.map((h, i) => (
-                          <li key={i} className="flex items-start gap-2 leading-snug">
-                            <span className="text-accent font-bold text-xs mt-0.5 shrink-0">✦</span>
-                            <span>{h}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Expandable Details Drawer */}
-                    <AnimatePresence>
-                      {isExpanded && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: 'auto' }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.3 }}
-                          className="overflow-hidden border-t border-deep-dark/10 pt-4 mb-6 space-y-4"
-                        >
-                          {project.extendedFeatures && (
-                            <div>
-                              <h5 className="text-[10px] font-mono uppercase tracking-widest text-deep-dark/50 mb-1.5 font-semibold">
-                                Additional Features
-                              </h5>
-                              <ul className="list-disc list-outside ml-4 text-xs font-serif text-deep-dark/80 space-y-1">
-                                {project.extendedFeatures.map((f, i) => (
-                                  <li key={i}>{f}</li>
-                                ))}
-                              </ul>
-                            </div>
-                          )}
-
-                          {project.challenges && (
-                            <div>
-                              <h5 className="text-[10px] font-mono uppercase tracking-widest text-deep-dark/50 mb-1.5 font-semibold">
-                                Engineering Challenges Tackled
-                              </h5>
-                              <ul className="list-disc list-outside ml-4 text-xs font-serif text-deep-dark/80 space-y-1">
-                                {project.challenges.map((c, i) => (
-                                  <li key={i}>{c}</li>
-                                ))}
-                              </ul>
-                            </div>
-                          )}
-
-                          {project.timeline && (
-                            <div className="text-xs font-mono text-deep-dark/60 pt-2 border-t border-deep-dark/5 flex flex-wrap gap-4">
-                              <span><strong className="text-deep-dark/80">Duration:</strong> {project.timeline.duration}</span>
-                              <span><strong className="text-deep-dark/80">Timeline:</strong> {project.timeline.period}</span>
-                            </div>
-                          )}
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-
-                    {/* Action Bar */}
-                    <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-deep-dark/10">
-                      <div className="flex items-center gap-4">
-                        <button
-                          type="button"
-                          onClick={() => setActiveModalProject(project)}
-                          className="text-xs font-semibold tracking-widest uppercase border-b border-accent pb-0.5 text-accent hover:opacity-80 transition-opacity flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                        >
-                          <span>Case Study</span>
-                          <span>→</span>
-                        </button>
-                        <button
-                          type="button"
-                          aria-expanded={isExpanded}
-                          onClick={() => toggleDetails(project.id)}
-                          className="text-xs font-semibold tracking-widest uppercase border-b border-deep-dark/40 pb-0.5 text-deep-dark/70 hover:text-accent hover:border-accent transition-colors flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                        >
-                          <span>{isExpanded ? 'Hide Specs' : 'Quick Specs'}</span>
-                          <span>{isExpanded ? '▴' : '▾'}</span>
-                        </button>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-5">
-                        {project.finalReportUrl && (
-                          <FinalReportAction url={project.finalReportUrl} />
-                        )}
-                        {project.githubLink && (
-                          <a 
-                            href={project.githubLink} 
-                            target="_blank" 
-                            rel="noopener noreferrer" 
-                            className="text-xs font-semibold tracking-widest uppercase border-b border-deep-dark pb-0.5 hover:text-accent hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                          >
-                            GitHub ↗
-                          </a>
-                        )}
-                        {project.liveLink && (
-                          <a 
-                            href={project.liveLink} 
-                            target="_blank" 
-                            rel="noopener noreferrer" 
-                            className="text-xs font-semibold tracking-widest uppercase border-b border-accent pb-0.5 text-accent hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                          >
-                            Live Demo ↗
-                          </a>
-                        )}
-                        {project.experienceLink && (
-                          <a 
-                            href={project.experienceLink} 
-                            className="text-xs font-semibold tracking-widest uppercase border-b border-accent pb-0.5 text-accent hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                          >
-                            Experience →
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                </motion.article>
-              );
-            })}
+            {filteredProjects.map((project, index) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                isExpanded={!!expandedProjects[project.id]}
+                onToggleDetails={toggleDetails}
+                onOpenModal={setActiveModalProject}
+                shouldReduceMotion={shouldReduceMotion}
+              />
+            ))}
           </AnimatePresence>
         </motion.div>
-
       </div>
 
       {/* Full Case Study Modal */}
