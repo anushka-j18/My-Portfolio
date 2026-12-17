@@ -1,14 +1,9 @@
-import React, { useEffect, Suspense, lazy } from 'react';
+import React, { useEffect } from 'react';
 import Lenis from 'lenis';
 import { MotionConfig } from 'framer-motion';
 import Navigation from './components/Navigation';
 import Home from './pages/Home';
 import { prefersReducedMotion, scrollToSection } from './utils/scroll';
-import { CHRISTMAS_MODE } from './christmas/config';
-
-const ChristmasLayer = CHRISTMAS_MODE
-  ? lazy(() => import('./christmas/ChristmasLayer'))
-  : null;
 
 function App() {
   useEffect(() => {
@@ -91,16 +86,7 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div
-        className={`${
-          CHRISTMAS_MODE ? 'christmas-mode ' : ''
-        }min-h-screen overflow-x-clip selection:bg-accent/20 selection:text-accent flex flex-col bg-off-white text-deep-dark`}
-      >
-        {CHRISTMAS_MODE && ChristmasLayer && (
-          <Suspense fallback={null}>
-            <ChristmasLayer />
-          </Suspense>
-        )}
+      <div className="min-h-screen overflow-x-clip selection:bg-accent/20 selection:text-accent flex flex-col bg-off-white text-deep-dark">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-deep-dark focus:text-off-white focus:border focus:border-accent focus:text-xs focus:font-mono focus:uppercase focus:tracking-widest"
